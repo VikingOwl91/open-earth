@@ -8,7 +8,7 @@
     "name": "USGS Volcano Hazards Program",
     "url": "https://volcanoes.usgs.gov/hans-public/"
   },
-  "fetchedAt": "2026-12-13T14:24:39.818334+00:00",
+  "fetchedAt": "2026-12-14T15:36:07.123813+00:00",
   "statuses": [
     {
       "providerId": "usgs",
@@ -1023,8 +1023,8 @@
       "label": "WATCH / ORANGE",
       "severity": "watch",
       "observatory": "Hawaiian Volcano Observatory",
-      "observedAt": "2026-12-12 20:38:28",
-      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-12-12T18:12:14+00:00",
+      "observedAt": "2026-12-13 19:27:41",
+      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-12-13T18:24:05+00:00",
       "provenance": "Official alert level and aviation color code published by USGS Volcano Hazards Program.",
       "volcanoNumber": 332010,
       "matchingMethod": "official_vnum",
