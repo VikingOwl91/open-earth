@@ -8,7 +8,7 @@
     "name": "PVMBG / MAGMA Indonesia",
     "url": "https://magma.esdm.go.id/v1/gunung-api/tingkat-aktivitas"
   },
-  "fetchedAt": "2026-12-21T07:13:43.620637+00:00",
+  "fetchedAt": "2026-12-22T07:30:23.203104+00:00",
   "statuses": [
     {
       "providerId": "pvmbg",
@@ -17,7 +17,7 @@
       "level": "III",
       "label": "Siaga",
       "nativeStatus": "Level III - Siaga",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333642?signature=af5fac095ae15e93ef43b73a5e02b5fea23bc1b8d5c3bd598b53fb4e31b9ceb0",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333719?signature=e2c3968d979e47233aa9e1f5de6edadd52d8ef6db0f2470b1c5136d389184a9f",
       "location": "Sulawesi Utara",
       "volcanoNumber": 267040,
       "matchingMethod": "exact_catalog_name"
@@ -29,7 +29,7 @@
       "level": "III",
       "label": "Siaga",
       "nativeStatus": "Level III - Siaga",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333643?signature=4f53f415f160f9fa6b015c0621f436a13c2a55e7188897c68944fbbac2b85575",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333720?signature=e56779c3ca32a1a1e5056c598ff20bef02a2411d9166c57bd442e459ba00d2ff",
       "location": "Daerah Istimewa Yogyakarta dan Jawa Tengah",
       "volcanoNumber": 263250,
       "matchingMethod": "exact_catalog_name"
@@ -41,7 +41,7 @@
       "level": "III",
       "label": "Siaga",
       "nativeStatus": "Level III - Siaga",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333644?signature=c5c1fbbaf26bc7c723a9c8c34fa50422ab480622a801df9b037acfc0a10b4cea",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333722?signature=e389ec5048b1a83f14bba47c2380dd90261ad8e5549cca4130cb404b9fa00e3c",
       "location": "Jawa Timur",
       "volcanoNumber": 263300,
       "matchingMethod": "exact_catalog_name"
@@ -53,7 +53,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333573?signature=22dacbe368d9523cdeb8def90f83a66030165bdf904786037678ef8aeaf2d748",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333658?signature=d3b141c6adc753acbf73bc52991fdcdcc7881bf7b0d4e777fb04ebfc73548943",
       "location": "Lampung",
       "volcanoNumber": 262000,
       "matchingMethod": "curated_alias"
@@ -65,7 +65,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333554?signature=99fee56589bce4bd3bae77fa066ac05189f849d5c42c6572243432e89cef961a",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333702?signature=8e046b3861cbcf70613fff7bb5c9da8368813a37ff14e87656acfe403bb367f7",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264071,
       "matchingMethod": "curated_alias"
@@ -77,7 +77,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333625?signature=a36dddd2665555784ef62ef49eef065a450ce0e199535f6bf33a297636d0a5d3",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333676?signature=38599864c48ffec024cb5755f87fefbc1f6dc21ff2f98fa3535cd57ae015d052",
       "location": "Maluku",
       "volcanoNumber": 265090,
       "matchingMethod": "exact_catalog_name"
@@ -89,7 +89,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333566?signature=8ef7e1a08ac21b743cb4be84f6714616a610172a3575d3316736201ea3189a5f",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333660?signature=fd2171a615c77c7c3af189dd0edca96d441dea7a6b169fb0b0b87326bd4b1012",
       "location": "Jawa Timur",
       "volcanoNumber": 263310,
       "matchingMethod": "curated_alias"
@@ -101,7 +101,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333631?signature=8df15dea8475a3ac457863a6246bdfe326b53f97e4ebdeb141c30cbc241ce0d9",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333697?signature=7351c06a34d55f2ccb0eec86bc228bbce6a1459fcc87d0a4c84fb4ca7e7e4312",
       "location": "Sumatera Selatan",
       "volcanoNumber": 261230,
       "matchingMethod": "exact_catalog_name"
@@ -113,7 +113,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333557?signature=626312cdb1547634c02cf04c163e1e0db7f0614be1bbf8c3f0bb9b549c95b9b0",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333663?signature=5af41b3e892a333fb5cdab341d3c42fd68ca02a69f8b8418793a267eab0eea03",
       "location": "Maluku Utara",
       "volcanoNumber": 268010,
       "matchingMethod": "exact_catalog_name"
@@ -125,7 +125,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333558?signature=6045f8e44d16919be6036f427084769d3921bf4c96e66d6130c559b6960eb802",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333648?signature=a1f9cb16c901737808ef1255f29267705868c6b2ae54355b8cb12db8ba56db27",
       "location": "Maluku Utara",
       "volcanoNumber": 268060,
       "matchingMethod": "exact_catalog_name"
@@ -137,7 +137,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333590?signature=8b60eed6cb55dc71de6b1c609d17b8c351c07623b994af4eb3b29a8a20bfd618",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333681?signature=ef9f7c1e70748c1504aa40a2f601ae147195978374e0108b08360773d36003d9",
       "location": "Maluku Utara",
       "volcanoNumber": 268040,
       "matchingMethod": "exact_catalog_name"
@@ -149,7 +149,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333561?signature=8ca7624fe3404b4a194aaf0567e2b9de7b1b2e96ed1028d73e001d3fd661f90f",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333649?signature=2f3a98320a36fd7f8c366207610f8e1bee68a65d842ce38c0884e62c3f39763d",
       "location": "Maluku Utara",
       "volcanoNumber": 268030,
       "matchingMethod": "exact_catalog_name"
@@ -161,7 +161,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333559?signature=7ae3e11f8f460134914dd30257eb00e935590fd0f37efc7d1a3bff3bb42b1a75",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333666?signature=5d755bf35a19d9751e25375e17b4526d746c0fdb983c3ce44d83cd24e863e378",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264230,
       "matchingMethod": "curated_alias"
@@ -173,7 +173,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333577?signature=661cf0e5c009f676cb3a4e7617863f1a8e6054154d8c568b209ecc3e5076fef9",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333704?signature=3dc95116316f7363973ac94971d9f7f3568c4174b2bcaabc1280aa799d0877ba",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264110,
       "matchingMethod": "exact_catalog_name"
@@ -185,7 +185,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333563?signature=a501b4751e049affc89d12c29ae602e641a0db4f7e1b9f048d784c71ffb58c72",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333655?signature=bf286fcce2974d8c077e83dd5e02b44a66c6d195e10505a35fb3d47a95d47024",
       "location": "Sulawesi Utara",
       "volcanoNumber": 267020,
       "matchingMethod": "exact_catalog_name"
@@ -197,7 +197,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333567?signature=f26ea4f9d9c0c0da0dbed19445c4bfc15b2e5c20ac6df6b621a8c07c088c66b3",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333657?signature=23975b85603e37c95d711e55bb94f613f130640fffa8ffacf7ec2265e23a00aa",
       "location": "Jambi, Sumatera Barat",
       "volcanoNumber": 261170,
       "matchingMethod": "exact_catalog_name"
@@ -209,7 +209,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333581?signature=919e96d39b44ef96a84bdb1e37cc7407603e9d28cb988320f4b291f73d691db7",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333652?signature=46c0fc4580bbb0325f2c1502f4bb02e496487d5e57730c537fc440684845edab",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264180,
       "matchingMethod": "curated_alias"
@@ -221,7 +221,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333618?signature=3b72aba427df8dcf7b63b0da5ccd0bdcb73eaa5b56da3c472fc97938424bd9b4",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333672?signature=c07936a809f2f3afcc2eb577f0932dd6cb3cad3437f2437e7a1ec1e712a22a2e",
       "location": "Sulawesi Utara",
       "volcanoNumber": 266100,
       "matchingMethod": "curated_alias"
@@ -233,7 +233,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333569?signature=86e4bd6be64dd82f32283f52f3fe32aae093d2e9a11d7afd18af5faed81bc9df",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333659?signature=1c1fff86a8f127d5fb4754ba0c51eaece266ca90ba4a41b415f69661ebb5c567",
       "location": "Sumatera Barat",
       "volcanoNumber": 261140,
       "matchingMethod": "exact_catalog_name"
@@ -245,7 +245,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333576?signature=2c3f17e92d506e9282fee5d254a6cb7bda0af4ee5c88599c1aea31723c9e67f5",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333695?signature=1f6cf973b1698dcc3592798510af84515eb74144e414ae8cc7d1ae5b3b58f4af",
       "location": "Jawa Timur",
       "volcanoNumber": 263340,
       "matchingMethod": "exact_catalog_name"
@@ -257,7 +257,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333589?signature=0b22cdf64aaae461614d7c0e387be620658f8d52f71cd7f29aa89365e7b416b1",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333687?signature=ea9ec02a1f5c410de0a202a9d30d03e2e8fefbf15b123e7aecfa138f9c614ef8",
       "location": "Nusa Tenggara Barat",
       "volcanoNumber": 264030,
       "matchingMethod": "exact_catalog_name"
@@ -269,7 +269,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333615?signature=a0f8e92a7f857aa8a6db8b277293558b8e5a4bec61e1ff047edab1d3bad87a4f",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333712?signature=29c8c0e89cc8ed0b0417ae16c61e0a44bb193b6d723e05d198cbf55763b43dc2",
       "location": "Nusa Tenggara Barat",
       "volcanoNumber": 264050,
       "matchingMethod": "exact_catalog_name"
@@ -281,7 +281,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333594?signature=5c84605c4bf271c76a35d68d58f7deda06873d332b594c889b2fdfd8a8177492",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333690?signature=9b7070c54c5acab005ebd6b64af92dd2ca42ef8716c02ffb0287f8767f365b30",
       "location": "Sumatera Utara",
       "volcanoNumber": 261080,
       "matchingMethod": "exact_catalog_name"
@@ -293,7 +293,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333585?signature=d7509c56a745635a9c7e009586da37aeead3691e92916e94cdbc08ce3ec6471c",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333674?signature=743c67a525f2ad8cf4ee561763143c5f4c00c60234efe8f17ea1a23c878b680d",
       "location": "Jawa Tengah",
       "volcanoNumber": 263180,
       "matchingMethod": "exact_catalog_name"
@@ -305,7 +305,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333627?signature=ae7b29aa6ea1297c5ea3076129339bc465b1c4edc5877c517ea1cacfd55146d2",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333705?signature=d8217993723e417d4923d8ccbcfdac676ec730bf7add0eba23b000a1c0f1e60b",
       "location": "Sulawesi Utara",
       "volcanoNumber": 266030,
       "matchingMethod": "exact_catalog_name"
@@ -317,7 +317,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333613?signature=5ee385e096ed053d831f948b2467d7f14c7a482b3bedf3829592b6be176a1275",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333703?signature=a302b28718f5b25dcab79578c29a7af1638af7a439ecdb8c011148b048288b91",
       "location": "Sumatera Utara",
       "volcanoNumber": 261120,
       "matchingMethod": "exact_catalog_name"
@@ -329,7 +329,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333636?signature=31987f66b9bce57befdbeb5497f8772d13d8d5790af902861b187e7d6db22a2e",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333677?signature=67a472e448ce73ada7dbed6ac3ca710fe1fe09194e4b9cd48dc9f18843f6c822",
       "location": "Nusa Tenggara Barat",
       "volcanoNumber": 264040,
       "matchingMethod": "exact_catalog_name"
@@ -341,7 +341,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333633?signature=949e01eab6eb61111926598815edb09982a1b4d7f667af621d226aa328e562f7",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333706?signature=360a122b8ddb3eb79dd0e53626460879dc440af79ff8dc93853db7393e1e17a0",
       "location": "Bali",
       "volcanoNumber": 264020,
       "matchingMethod": "exact_catalog_name"
@@ -353,7 +353,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333641?signature=85451e84daaece68b606c11d57449e560d12f35609004b7fbd55d3abf2e01b31",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333714?signature=47c3eef5cdd2700f95c0ae3939b53bbacaeb0d8687e5e39562981b198ed1da06",
       "location": "Sulawesi Utara",
       "volcanoNumber": 266020,
       "matchingMethod": "exact_catalog_name"
@@ -365,7 +365,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333629?signature=f31b58a1131bf3a1bd5a059ccbe091840f4912add0fabcfc07516c4602149032",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333708?signature=c1de71415dcaa36d2ba71ddb2bcbc5587dcb1d753cc700c24be1fa404c5790de",
       "location": "Jawa Timur",
       "volcanoNumber": 263290,
       "matchingMethod": "exact_catalog_name"
@@ -377,7 +377,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333639?signature=cfc51764d6ee3a63e66537991891812bb2cd81a0598ebf4f026ad4a1e1365fbf",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333716?signature=436cbf25be42bd780a5012256e8f4f94ccdc1111793c28ca984f11891417022d",
       "location": "Bali",
       "volcanoNumber": 264010,
       "matchingMethod": "exact_catalog_name"
@@ -401,7 +401,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333638?signature=180b7240d83cffc0f5686448fb37f8a310b45f42118f8b7f4492b131cc310ffc",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333715?signature=7dc0e58842e021a656cc4f4feb35c52fe9f3c0454dda722d94673489bfbe775a",
       "location": "Aceh",
       "volcanoNumber": 261050,
       "matchingMethod": "curated_alias"
@@ -413,7 +413,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333616?signature=342b65c5a89a94c8d681357d77d490735868f0f9d14e31a6c5a26b6264e0ad2d",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333700?signature=ecb491b8b22ec9e0bb65c5c97599062ddc4a1c4fb1c40579165a0a27389a1441",
       "location": "Jawa Barat",
       "volcanoNumber": 263170,
       "matchingMethod": "exact_catalog_name"
@@ -425,7 +425,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333570?signature=b5b10c79cb6b1d5f265dd7888edf94684e0f92feb84c2015c755beda81790e25",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333653?signature=5f11732374fc4c905d46b17a70f1c2df5d031ed3521a0b13eaebd8e92c54e00d",
       "location": "Sulawesi Tengah",
       "volcanoNumber": 266010,
       "matchingMethod": "exact_catalog_name"
@@ -437,7 +437,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333588?signature=d5e9ccc13b97d7854229f5dca89f15e0fb185d0fa085f114b2a23565a83aaeec",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333693?signature=8aa1ce6642ae05b72d6764965ed39da28ba04fa5f21406a1ca27cd05c45b78c4",
       "location": "Jawa Tengah",
       "volcanoNumber": 263200,
       "matchingMethod": "curated_alias"
@@ -449,7 +449,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333564?signature=d044d633fc9cc6ad9153f11bbae6f593340ac7a4805a7dbcee589e0efa57a636",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333669?signature=8250149ecc4c888ed13c80fe8fef3b00520632230c68da55f68ff5fc877ddf9e",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264100,
       "matchingMethod": "exact_catalog_name"
@@ -473,7 +473,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333620?signature=f5fa73e5d40b2b81db7d0ae953fe7917dab6e5ec184e5e7822a300b5eb64222d",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333692?signature=b27c7c4cb5862558a68d69818f76f0b0161b0e2de93457987735809dae300c77",
       "location": "Jawa Barat",
       "volcanoNumber": 263140,
       "matchingMethod": "exact_catalog_name"
@@ -485,7 +485,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333628?signature=df7e4cab9b5c0b5be6e2c21f7217b00357b2cd86804f47b57e35b51e07d58660",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333699?signature=02bb2cf9b42dbeef4e702b39900a341b9fb5579f295a7974b1c9d70e26f4b1e9",
       "location": "Jawa Barat",
       "volcanoNumber": 263060,
       "matchingMethod": "curated_alias"
@@ -497,7 +497,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333586?signature=c91d363b47297f075e6059ec05988daa2f1ae20c4747bf155423b5600454ff2f",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333686?signature=d371f500122c0e60ea890360b1679225fa2280b0f9dad6a1c65fdc7654d54f8b",
       "location": "Jawa Barat",
       "volcanoNumber": 263130,
       "matchingMethod": "exact_catalog_name"
@@ -519,7 +519,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333634?signature=555c04be8b3521d0b84b934a4206d5192ae7df667e4b602c9154e87730d98358",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333723?signature=0783d77d9e12b5ae7d8f10f9104e72a4250b381bc7c38b9daecacb10f3e0c32b",
       "location": "Jawa Timur",
       "volcanoNumber": 263350,
       "matchingMethod": "exact_catalog_name"
@@ -531,7 +531,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333583?signature=11a094d7bfcbcd5fa7d6a281aef69d40e526cbbc4f998e2f9e9832593b42c0cf",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333675?signature=d121cc0b2ba3a8a03a65521025c22a59fb34771cd5d59e6040bb4e601a70e8e8",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264250,
       "matchingMethod": "curated_alias"
@@ -543,7 +543,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333612?signature=3faf82fcf609a3282d440b8d909cc54bc173ae16b10042bb34c0533d2c922170",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333717?signature=d33ff06a8cc5e82fea37fe46c1753684ac07ff699b5e7b02adad526699233be0",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264220,
       "matchingMethod": "exact_catalog_name"
@@ -555,7 +555,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333595?signature=891344812768ee9f0b2c2091b059907fb88521f23e9253576d6efc39bc549120",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333709?signature=488042029599de73def5c9eb0fab2e45d0d65c590919a5a9a280623abe99f291",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264090,
       "matchingMethod": "exact_catalog_name"
@@ -567,7 +567,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333560?signature=cff56d32b01ea95519210aaaecc9574d15c149dbe64d53b919ddea5f96fe3127",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333651?signature=ddacea82a1260c6987a59d9a249022c6f5d3862534c373feea0c7b3e66f9c2aa",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264080,
       "matchingMethod": "exact_catalog_name"
@@ -579,7 +579,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333605?signature=6b1db1181fabefd743872240d5d0cb759143cd30d42035a6583112daa306a830",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333689?signature=777c4d60ba95e0e46ade87a746b8c21eb11b2b80379b7895a0571af923c726a2",
       "location": "Bengkulu",
       "volcanoNumber": 261220,
       "matchingMethod": "exact_catalog_name"
@@ -591,7 +591,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333607?signature=e1ba014b7b29b6565616ee643431c24ff3aa1722a9e262a4cddaf8d83de436ec",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333684?signature=281d927dd824dae00553af663dab76eda2bc2bd0f973764a41d83c5b37725930",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264140,
       "matchingMethod": "exact_catalog_name"
@@ -603,7 +603,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333619?signature=8b066d8e4f1f7e9060c10074b724f8e7f9d359b226f064180d0d2d8c8ce7423c",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333688?signature=dcad7249bcfed9343b92bf7e6f9849dd912317a719cb6ca39218b48166a8a71a",
       "location": "Jawa Timur",
       "volcanoNumber": 263280,
       "matchingMethod": "exact_catalog_name"
@@ -615,7 +615,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333637?signature=5d7843957500811b17e24fb6c20f06109d549c930d935894923a20f3749748a3",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333721?signature=02b8bfd54680e1de71d4c3f6392ab1618cd43ecac28395f2f0b99fdb0ee1df08",
       "location": "Maluku Utara",
       "volcanoNumber": 268070,
       "matchingMethod": "exact_catalog_name"
@@ -627,7 +627,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333630?signature=c48c6e7289364d4550d52f12cc51c69fca4847997cd65f26517ffee53ae9bf23",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333707?signature=cb155bf6695ffec125244dfd1b6f44d27c43069b9701e039b4d83a79125abaf9",
       "location": "Jawa Timur",
       "volcanoNumber": 263320,
       "matchingMethod": "exact_catalog_name"
@@ -639,7 +639,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333580?signature=741661d0a4147eb906493585c9d3a8bb89f2caf10b55e80b43018543648f0ce3",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333667?signature=59a01ca9e9006467c32cecf675fe4ad72cf82ad50cc4ad5c84763a7ecda6d30b",
       "location": "Nusa Tenggara Timur"
     },
     {
@@ -649,7 +649,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333640?signature=0f244c1b8a4f12b05f18d2dc00078a2f11fcf8c8f83cb4a7fbe9efb33ee356c4",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333654?signature=ea8b45a8db40710a5c8f16e353ae5804278d395624aca9f92ce4d0c344f79cb6",
       "location": "Nusa Tenggara Timur"
     },
     {
@@ -659,7 +659,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333582?signature=2201696a8c0ec523bf87ae79b2c67c655c63e82693a1450545edcdc010994f59",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333668?signature=a80e22f5c3b5dfa049a49ff7ea8a68e86f73907b73d35e6e0ad96958d34084e2",
       "location": "Sulawesi Utara",
       "volcanoNumber": 266110,
       "matchingMethod": "exact_catalog_name"
@@ -671,7 +671,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333572?signature=88b079bf49576ae9e764248e6ddc51b0c52c5b2d2704ad661f5a1c803abe1499",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333718?signature=58d7c5945eca75893a473469e09743caf8108779aba7e5ef8ddaf6fda048dbdd",
       "location": "Jawa Barat",
       "volcanoNumber": 263100,
       "matchingMethod": "exact_catalog_name"
@@ -683,7 +683,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333635?signature=0cc549bc99fb39b55a73dca82e5c3e7f7f9b5c32c453ae6c3997d9afcbce780d",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333711?signature=5b2054ad4cde9e496a3fb19327b2961b05e59d6827903f8f8a0561c1b8a1439c",
       "location": "Daerah Istimewa Aceh",
       "volcanoNumber": 261030,
       "matchingMethod": "curated_alias"
@@ -695,7 +695,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333575?signature=0bf8eb1976eef99769298d6844f175b97ca494233a0384cd1e97db58fb94ff5e",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333673?signature=8ca5c2f5945a24c166c139757883cf65dbeb7289f9fe97c29e4beb45cf2937e0",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264150,
       "matchingMethod": "curated_alias"
@@ -707,7 +707,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333626?signature=62be723ad6e6fc6ec7c7334c449c0c9cd95998ac4322b0fdb3cd4f36d67a1801",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333683?signature=65e0d1deead64ae9b6dbd4aa9127b3cd85d9ce5b311656860aa9b5f15d49535f",
       "location": "Sulawesi Utara",
       "volcanoNumber": 267010,
       "matchingMethod": "exact_catalog_name"
@@ -719,7 +719,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333606?signature=5b9f40e458afdf9532edb30ddae276825c83a10a8fe984a03b9ae6df8ab9a0d9",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333671?signature=edf94dba460acf6cadec282dadbd2fafbef3098263a8d2348187998f837b7c45",
       "location": "Jawa Barat",
       "volcanoNumber": 263050,
       "matchingMethod": "exact_catalog_name"
@@ -731,7 +731,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333632?signature=bb6137d2edada6eb722bd46a184ae9e5a2ab934cfaf33de477594f0c23dcf211",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333713?signature=11bf16a6e6bf366a209ad5d36b8958bb2f74422f998582e976cf00d0e7adb20d",
       "location": "Daerah Istimewa Aceh"
     },
     {
@@ -741,7 +741,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333600?signature=100f3ba2cb60958986f22733650e59beb236930eb7ef061cbfb1d81d2ae0e221",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333691?signature=ab9b8a465e21c1206ea5dcb93cfb1039bac4f0f4b0d5ec5b64499f5891fe05d6",
       "location": "Nusa Tenggara Timur",
       "volcanoNumber": 264270,
       "matchingMethod": "exact_catalog_name"
@@ -753,7 +753,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333621?signature=511da5aa852adb4fafa4b3810156b3454fa591eb9097dab616cc82a5ae108f67",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333698?signature=877c8f355fe89bdba9a03fe6ad5a00678a642065a507d80979ca10959e8fbf7b",
       "location": "Jawa Tengah",
       "volcanoNumber": 263220,
       "matchingMethod": "curated_location"
@@ -765,7 +765,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333617?signature=c2bcfa6e20b6ef7f152d6161fbf86435267bd0a86d3ac20a2077ba607f525e0a",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333701?signature=a0c21c3d9f4a1179f9f2edb6469cd08bf61a62d1e19b21f3ed88506eae9a604d",
       "location": "Jawa Tengah",
       "volcanoNumber": 263210,
       "matchingMethod": "exact_catalog_name"
@@ -777,7 +777,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333614?signature=46535df5722023b55d624b1a1cfe8fa28ee502a15fda530c0f27900986f9c74b",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333696?signature=a62a2311c5e44147481706e5a1db0cc352c45bb4d01b3775a0c72b5748d1a736",
       "location": "Sumatera Barat",
       "volcanoNumber": 261160,
       "matchingMethod": "exact_catalog_name"
@@ -789,7 +789,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333611?signature=5e6c41f087e174078bfffb40da4d9f93bfb69e33fab2b309f0b42ccc644ef26c",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333682?signature=27f9748a28eb5e111c9a23f2073724ee08f17644b75dc5f931a6dc386adc6d99",
       "location": "Sumatera Barat",
       "volcanoNumber": 261150,
       "matchingMethod": "curated_alias"
@@ -801,7 +801,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333608?signature=53bac932341d74a5a9a0dd1677637b2630670d0395da288b0b8f01dac54c22e9",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333694?signature=0f40f3c43f07c638d383fd7b97419640012e627fb0775a691eb23cb441e92ed4",
       "location": "Sulawesi Utara",
       "volcanoNumber": 266130,
       "matchingMethod": "curated_alias"
@@ -813,7 +813,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333592?signature=91f9b61f31385f02be363c609c491144b4e51e1cee6f93dc564cf3cbfb2ceb51",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333670?signature=89876f6b27e23a0febce6dc4c41f5b5d80c942bedb5a874ba052248c3df8fb92",
       "location": "Jawa Barat",
       "volcanoNumber": 263090,
       "matchingMethod": "exact_catalog_name"
@@ -825,7 +825,7 @@
       "level": "I",
       "label": "Normal",
       "nativeStatus": "Level I - Normal",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333587?signature=7c241e7aa4b5f6e2955d92708f415d2fd33f7e7a3dbd287cc05f878838bf1053",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333678?signature=a2103da95939cb8208c7b23a139668a107f10fb35cd084f578f8912c429ea16a",
       "location": "Maluku",
       "volcanoNumber": 265040,
       "matchingMethod": "exact_catalog_name"
