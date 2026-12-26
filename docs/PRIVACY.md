@@ -63,7 +63,7 @@ The configuration lives in `src/analytics.js`:
 - Session replay is not enabled and not configured. The replay script is never requested.
 - `identify`, `increment`, `decrement` and `setGlobalProperties` are not called. No user identifier is assigned or sent by the page.
 - No element in Open Earth carries a `data-track` attribute, so `trackAttributes` currently sends nothing. Any future `data-track` event must be aggregate-level (for example "layer toggled") and be added to this document.
-- The tracker script is a vendored, pinned copy served from the Open Earth origin (`vendor/openpanel/op1.js`, `@openpanel/web` 1.4.4, MIT). It is byte-identical to `https://openpanel.dev/op1.js` as of 2026-11-16, so openpanel.dev is not contacted by visitors. See `vendor/openpanel/README.md`.
+- The tracker script is a vendored, pinned copy served from the Open Earth origin (`vendor/openpanel/op1.js`, `@openpanel/web` 1.5.0, MIT). It is byte-identical to `https://openpanel.dev/op1.js` as of 2026-12-26, so openpanel.dev is not contacted by visitors. See `vendor/openpanel/README.md`.
 - On `localhost`, `*.localhost`, `127.0.0.1`, `::1` and `file:` the tracker is neither loaded nor initialised.
 
 ### What leaves the browser
