@@ -7,6 +7,7 @@
 
   async function init() {
     wireResponsiveControls();
+    wireModalButtons(); // Impressum and Privacy must also open when the map cannot start
     const detailsPanel = document.querySelector('#details');
     const detailsBody = document.querySelector('#details-body');
     const searchInput = document.querySelector('#search');
@@ -20,7 +21,14 @@
     const dataStore = window.OpenEarth.dataStore;
 
     // 3. Map Controller
-    const mapController = new window.OpenEarth.mapModule.MapController('map', stateManager, dataStore);
+    let mapController;
+    try {
+      mapController = new window.OpenEarth.mapModule.MapController('map', stateManager, dataStore);
+    } catch (e) {
+      console.error('[OpenEarth] Map could not start:', e);
+      showMapError(e);
+      return;
+    }
     window.OpenEarth.mapController = mapController;
     window.map = mapController.map; // Backward compatibility
 
@@ -275,17 +283,32 @@
       e.currentTarget.textContent = 'Refreshing…';
       window.location.reload();
     });
+  }
 
-    // Modals triggers
-    document.querySelector('#open-about')?.addEventListener('click', () => {
-      window.OpenEarth.modalController?.open('about');
-    });
-    document.querySelector('#open-imprint')?.addEventListener('click', () => {
-      window.OpenEarth.modalController?.open('imprint');
-    });
-    document.querySelector('#open-privacy')?.addEventListener('click', () => {
-      window.OpenEarth.modalController?.open('privacy');
-    });
+  function wireModalButtons() {
+    for (const [id, modal] of [['#open-about', 'about'], ['#open-imprint', 'imprint'], ['#open-privacy', 'privacy']]) {
+      document.querySelector(id)?.addEventListener('click', () => {
+        window.OpenEarth.modalController?.open(modal);
+      });
+    }
+  }
+
+  function showMapError(error) {
+    const { GPUInitializationError } = window.maplibregl || {};
+    const noWebGl = Boolean(GPUInitializationError) && error instanceof GPUInitializationError;
+    const box = document.createElement('div');
+    box.className = 'map-error panel';
+    box.setAttribute('role', 'alert');
+    const title = document.createElement('strong');
+    title.textContent = 'The map cannot be displayed';
+    const text = document.createElement('p');
+    text.textContent = noWebGl
+      ? 'Open Earth needs WebGL 2, which this browser does not support or has turned off. Please use a current version of Firefox, Chrome, Edge or Safari, or enable hardware acceleration in the browser settings.'
+      : 'A part of the page could not be loaded. Please check your connection and reload the page.';
+    box.append(title, text);
+    document.querySelector('#app').append(box);
+    const status = document.querySelector('#status');
+    if (status) status.textContent = 'Map unavailable';
   }
 
   // Self-start on DOM ready
