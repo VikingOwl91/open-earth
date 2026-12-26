@@ -13,7 +13,7 @@ Thank you for contributing to Open Earth! Open Earth is an open-source, source-a
 
 ## Local Development
 
-Open Earth uses vanilla JavaScript loaded as classic `<script>` tags and standard web APIs, requiring no bundling build steps. Each `src/*.js` file also exposes `module.exports` when run under Node so the unit tests can import it.
+Open Earth uses vanilla JavaScript loaded as classic `<script>` tags and standard web APIs, requiring no bundling build steps. Each `src/*.js` file also exposes `module.exports` when run under Node so the unit tests can import it. The exception is `src/maplibre.js`, a small ES module that loads MapLibre GL and makes it available as `window.maplibregl`.
 
 ### Prerequisites
 
@@ -78,6 +78,7 @@ open-earth/
 │   ├── inspector.css      # Styles for feature inspector drawer and tabs
 │   ├── inspector.js       # Unified inspector controller for all feature types
 │   ├── map.js             # MapLibre GL wrapper, layers, and basemap switcher
+│   ├── maplibre.js        # ES module that loads MapLibre GL for the classic scripts
 │   ├── modals.js          # Accessible dialog modals (About, Impressum, Privacy)
 │   ├── popups.css         # Styles for map popups
 │   ├── providers.js       # Regional volcano monitoring provider adapters

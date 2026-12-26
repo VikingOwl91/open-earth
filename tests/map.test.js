@@ -44,3 +44,13 @@ test('map module: glyph requests always go to vendor/fonts on the own origin', (
   }
   assert.equal(localGlyphRequest('https://tiles.openfreemap.org/planet/1/2/3.pbf', 'Tile', base), undefined);
 });
+
+test('map module: MapLibre script, stylesheet and preload use the same pinned version', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const loader = readFileSync(new URL('../src/maplibre.js', import.meta.url), 'utf8');
+  const urls = [...(html + loader).matchAll(/https:\/\/unpkg\.com\/maplibre-gl@([^/]+)\/dist\/([\w.-]+)/g)];
+  assert.deepEqual(urls.map(m => m[2]).sort(), ['maplibre-gl.css', 'maplibre-gl.mjs', 'maplibre-gl.mjs']);
+  assert.equal(new Set(urls.map(m => m[1])).size, 1);
+  assert.match(urls[0][1], /^\d+\.\d+\.\d+$/);
+  assert.match(html, /<script type="module" src="\.\/src\/maplibre\.js"><\/script>/);
+});

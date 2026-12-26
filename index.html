@@ -28,7 +28,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png"/>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%2363d7e6' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%2363d7e6'/%3E%3C/svg%3E"/>
   <link rel="preconnect" href="https://unpkg.com"/>
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css"/>
+  <link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs"/>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css"/>
   <link rel="stylesheet" href="./src/style.css"/>
   <link rel="stylesheet" href="./src/inspector.css"/>
   <link rel="stylesheet" href="./src/popups.css"/>
@@ -53,7 +54,7 @@
         "description": "Open Earth is an open-source, source-aware map for exploring live earthquakes, volcanoes, plate tectonics, active faults and undersea trenches, with the source and age of every fact kept visible.",
         "applicationCategory": "ReferenceApplication",
         "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript and WebGL",
+        "browserRequirements": "Requires JavaScript and WebGL 2",
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
         "license": "https://github.com/VikingOwl91/open-earth/blob/main/LICENSE",
@@ -146,7 +147,7 @@
     </section>
     <aside id="details" class="details panel" aria-label="Feature details" hidden><button id="details-handle" class="details-handle" type="button" aria-label="Expand details" aria-expanded="false"><span aria-hidden="true"></span></button><button id="details-close" class="details-close" aria-label="Close feature details">×</button><p id="details-status" class="visually-hidden" role="status"></p><div id="details-body"></div></aside>
   </main>
-  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
+  <script type="module" src="./src/maplibre.js"></script>
   <script src="./src/geo.js"></script><script src="./src/state.js"></script><script src="./src/providers.js"></script><script src="./src/data.js"></script><script src="./src/map.js"></script><script src="./src/inspector.js"></script><script src="./src/search.js"></script><script src="./src/modals.js"></script><script src="./src/app.js"></script>
   <script src="./src/analytics.js"></script>
 </body>
