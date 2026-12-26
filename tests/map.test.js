@@ -18,3 +18,12 @@ test('map module: DataStore has no EMPTY, so map.js must not read it from the st
   const src = readFileSync(new URL('../src/map.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /\b(?:ds|dataStore)\.EMPTY\b/);
 });
+
+test('map module: every text layer names a font that the basemap glyph servers provide', () => {
+  // MapLibre's default font stack returns 404 on tiles.openfreemap.org.
+  const src = readFileSync(new URL('../src/map.js', import.meta.url), 'utf8');
+  const textLayers = src.match(/'text-field':/g) || [];
+  const fonts = src.match(/'text-font': \['Noto Sans Regular'\]/g) || [];
+  assert.ok(textLayers.length > 0);
+  assert.equal(fonts.length, textLayers.length);
+});

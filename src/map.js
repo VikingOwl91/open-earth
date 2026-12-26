@@ -247,6 +247,7 @@
             visibility: state.layers.trenches ? 'visible' : 'none',
             'symbol-placement': 'line',
             'text-field': ['coalesce', ['get', 'Name'], 'Trench'],
+            'text-font': ['Noto Sans Regular'],
             'text-size': ['interpolate', ['linear'], ['zoom'], 3, 10, 6, 12, 9, 14],
             'text-letter-spacing': 0.08,
             'text-max-angle': 35
