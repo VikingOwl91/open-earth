@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Refresh browser-safe Open Earth reference/activity snapshots using stdlib only."""
 from __future__ import annotations
-import csv, io, json, re, unicodedata, urllib.request
+import csv, io, json, re, sys, unicodedata, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -55,12 +55,13 @@ def normalize_eruptions(obj):
         fs.append({'type':'Feature','properties':p,'geometry':f.get('geometry')})
     return {'type':'FeatureCollection','features':fs}
 def load_eruptions():
-    try:
-        obj=json.loads(get(URLS['eruptions']));out=normalize_eruptions(obj)
-        if len(out['features'])>1000:return out
-        raise RuntimeError(f"unexpected eruption count {len(out['features'])}")
-    except Exception as e:
-        print('GVP eruption snapshot unavailable:',e);return {'type':'FeatureCollection','features':[]}
+    obj=json.loads(get(URLS['eruptions']));out=normalize_eruptions(obj)
+    if len(out['features'])>1000:return out
+    raise RuntimeError(f"unexpected eruption count {len(out['features'])}")
+def previous_snapshot(name):
+    """Return the snapshot already on disk, or an empty collection if there is none."""
+    try:return json.loads((OUT/name).read_text(encoding='utf-8'))
+    except (OSError,ValueError):return {'type':'FeatureCollection','features':[]}
 def normalize_steps(obj):
     fs=[]
     for f in obj.get('features',[]):
@@ -85,9 +86,19 @@ def activity(volcanoes):
         seen.add(key);p.update({'Report_Name':title,'Report_URL':link or guid or 'https://volcano.si.edu/reports_weekly.cfm','Report_Published':pub,'Report_Summary':re.sub('<[^>]+>',' ',desc).strip(),'Report_Source':'Smithsonian / USGS Weekly Volcanic Activity Report'});fs.append({'type':'Feature','properties':p,'geometry':f['geometry']})
     print(f'GVP activity: matched {len(fs)}/{len(items)} RSS items');return {'type':'FeatureCollection','features':fs}
 def main():
-    fetched=datetime.now(timezone.utc).isoformat();volcanoes=load_volcanoes();eruptions=load_eruptions();plates=json.loads(get(URLS['plates']));steps=normalize_steps(json.loads(get(URLS['plate_steps'])));plate_polygons=normalize_plate_polygons(json.loads(get(URLS['plate_polygons'])));faults=json.loads(get(URLS['faults']));reports=activity(volcanoes)
-    datasets=(volcanoes,eruptions,plates,steps,plate_polygons,faults,reports)
+    fetched=datetime.now(timezone.utc).isoformat();volcanoes=load_volcanoes();eruptions_error=None
+    try:eruptions=load_eruptions()
+    except Exception as e:
+        # Keep the last good file, including its own fetchedAt, and still refresh the other datasets.
+        eruptions_error=e;eruptions=previous_snapshot('eruptions.json')
+    plates=json.loads(get(URLS['plates']));steps=normalize_steps(json.loads(get(URLS['plate_steps'])));plate_polygons=normalize_plate_polygons(json.loads(get(URLS['plate_polygons'])));faults=json.loads(get(URLS['faults']));reports=activity(volcanoes)
+    datasets=(volcanoes,plates,steps,plate_polygons,faults,reports)
+    if not eruptions_error:datasets+=(eruptions,)
     for obj in datasets:obj['openEarth']={'fetchedAt':fetched}
-    write('volcanoes.json',volcanoes);write('eruptions.json',eruptions);write('plates.json',plates);write('plate-steps.json',steps);write('plate-polygons.json',plate_polygons);write('faults.json',faults);write('volcanic-reports.json',reports)
+    write('volcanoes.json',volcanoes);write('plates.json',plates);write('plate-steps.json',steps);write('plate-polygons.json',plate_polygons);write('faults.json',faults);write('volcanic-reports.json',reports)
+    if not eruptions_error:write('eruptions.json',eruptions)
     write('manifest.json',{'generatedAt':fetched,'sources':URLS,'counts':{'volcanoes':len(volcanoes['features']),'eruptions':len(eruptions['features']),'plates':len(plates['features']),'plateSteps':len(steps['features']),'platePolygons':len(plate_polygons['features']),'faults':len(faults['features']),'volcanicReports':len(reports['features'])}});print('Updated:',json.loads((OUT/'manifest.json').read_text()))
+    if eruptions_error:
+        # Exit non-zero so that the workflow reports the stale source.
+        sys.exit(f"GVP eruption snapshot unavailable, kept {len(eruptions['features'])} previous records: {eruptions_error}")
 if __name__=='__main__':main()
