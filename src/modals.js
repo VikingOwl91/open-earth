@@ -128,7 +128,6 @@
             <li><strong>OpenStreetMap Nominatim:</strong> geocoding while you type in the search field, when fewer than five volcanoes match locally; the text typed so far is sent (<code>nominatim.openstreetmap.org</code>).</li>
             <li><strong>Wikipedia / Wikimedia:</strong> volcano preview images when the inspector opens a volcano. The volcano name and country are sent as a search text to <code>en.wikipedia.org</code>; the image is then loaded by your browser from the host in the response, for example <code>thumb.wikimedia.org</code>.</li>
             <li><strong>GitHub (raw.githubusercontent.com):</strong> the latest geological snapshots (volcanoes, plate boundaries, trenches, faults, regional volcano alert levels) committed to the public Open Earth repository. Requests carry no search terms or map position.</li>
-            <li><strong>unpkg:</strong> MapLibre GL library assets loaded by the application (<code>unpkg.com</code>).</li>
           </ul>
           <p class="semantic-note">All fonts are served by this site or come from your device.</p>
           <p class="semantic-note">Reference geology datasets such as volcanoes, plate boundaries, trenches and faults are loaded from the public Open Earth repository on GitHub. If GitHub cannot be reached, the copies served by this site are used instead. Detailed source provenance is documented in the project repository.</p>

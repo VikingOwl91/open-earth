@@ -4,6 +4,6 @@
  * the classic scripts as `window.maplibregl`. Module scripts run before
  * DOMContentLoaded, and app.js creates the map on that event.
  */
-import * as maplibregl from 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
+import * as maplibregl from '../vendor/maplibre/6.23.0/maplibre-gl.mjs';
 
 window.maplibregl = maplibregl;
