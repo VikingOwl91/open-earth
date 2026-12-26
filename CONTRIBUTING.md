@@ -18,7 +18,7 @@ Open Earth uses vanilla JavaScript loaded as classic `<script>` tags and standar
 ### Prerequisites
 
 - Python 3.10+ (for background data normalization scripts and local testing)
-- Node.js 18+ (for the JavaScript unit tests and ESLint)
+- Node.js 20.19+, 22.13+ or 24+ (for the JavaScript unit tests and ESLint)
 
 ### Running the Web Application
 

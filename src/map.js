@@ -664,7 +664,7 @@
       const pointLayers = POINT_HOVER_LAYERS.filter(id => this.map.getLayer(id) && this.map.getLayoutProperty(id, 'visibility') !== 'none');
       const pointHits = pointLayers.length ? this.map.queryRenderedFeatures(e.point, { layers: pointLayers }) : [];
 
-      let hit = null;
+      let hit;
       let kind = null;
 
       if (pointHits.length) {
