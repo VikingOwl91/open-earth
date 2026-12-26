@@ -34,6 +34,18 @@
   const EMPTY = Object.freeze({ type: 'FeatureCollection', features: [] });
   const geoRef = () => (typeof window !== 'undefined' && window.OpenEarth && window.OpenEarth.geo) || null;
 
+  // GVP uses 0 or an empty value for an unknown month or day.
+  function compareNewestFirst(a, b) {
+    for (const key of ['Start_Year', 'Start_Month', 'Start_Day']) {
+      const [x, y] = [a, b].map(f => {
+        const raw = f.properties?.[key];
+        return raw === '' || raw == null ? -Infinity : Number(raw);
+      });
+      if (x !== y) return y > x ? 1 : -1;
+    }
+    return 0;
+  }
+
   class DataStore {
     constructor() {
       this.manifest = null;
@@ -286,7 +298,7 @@
         if (vnum && qNum && vnum === qNum) return true;
         const qName = (geoRef()?.norm || (s => String(s || '').toLowerCase()))(q.Volcano_Name || '');
         return vname && qName && vname === qName;
-      });
+      }).sort(compareNewestFirst);
     }
 
     findTrench(idOrName) {

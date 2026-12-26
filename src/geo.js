@@ -34,6 +34,13 @@
       : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
   }
 
+  // GVP stores years as signed integers: negative is BCE, and 0 is not a calendar year.
+  function formatYear(raw) {
+    const y = Number(raw);
+    if (raw === null || raw === undefined || raw === '' || !Number.isInteger(y) || y === 0) return null;
+    return y < 0 ? `${-y} BCE` : String(y);
+  }
+
   const rad = x => (x * Math.PI) / 180;
 
   function haversine(a, b) {
@@ -177,6 +184,7 @@
     norm,
     value,
     fmtDate,
+    formatYear,
     haversine,
     segments,
     pointSegmentKm,
