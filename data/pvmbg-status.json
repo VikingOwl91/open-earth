@@ -8,7 +8,7 @@
     "name": "PVMBG / MAGMA Indonesia",
     "url": "https://magma.esdm.go.id/v1/gunung-api/tingkat-aktivitas"
   },
-  "fetchedAt": "2026-12-26T07:14:07.218932+00:00",
+  "fetchedAt": "2026-12-26T14:56:34.734470+00:00",
   "statuses": [
     {
       "providerId": "pvmbg",
@@ -17,7 +17,7 @@
       "level": "III",
       "label": "Siaga",
       "nativeStatus": "Level III - Siaga",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334067?signature=97d6e91cb4db65fcbe8594fd2f96cc6fb252bf4526c33002a8d1f2be3a9e3590",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334072?signature=5466ae5cb04e93221641e09fbf0d2026abb0e8a0feaddce526c6159405440b1d",
       "location": "Sulawesi Utara",
       "volcanoNumber": 267040,
       "matchingMethod": "exact_catalog_name"
@@ -29,7 +29,7 @@
       "level": "III",
       "label": "Siaga",
       "nativeStatus": "Level III - Siaga",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334068?signature=87099a0a44375e9d3cea214a57882c93a184dde359b5e58cf41672352d5d56f1",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334073?signature=5a517f8f613bf911d85e89a4a9a55127c63ca7f9461ec5238e4cd91c6ff75bdb",
       "location": "Daerah Istimewa Yogyakarta dan Jawa Tengah",
       "volcanoNumber": 263250,
       "matchingMethod": "exact_catalog_name"
@@ -41,7 +41,7 @@
       "level": "III",
       "label": "Siaga",
       "nativeStatus": "Level III - Siaga",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334069?signature=cd2e444d7626899b3110158e5f9a23bcb7e85d49515530929118a0edb2089dab",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334074?signature=72028bfd7f5ebfb9ef34e20f850fd3e97f5f1ba4a807629008d1b15990fdf8f6",
       "location": "Jawa Timur",
       "volcanoNumber": 263300,
       "matchingMethod": "exact_catalog_name"
