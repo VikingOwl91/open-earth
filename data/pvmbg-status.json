@@ -8,7 +8,7 @@
     "name": "PVMBG / MAGMA Indonesia",
     "url": "https://magma.esdm.go.id/v1/gunung-api/tingkat-aktivitas"
   },
-  "fetchedAt": "2026-12-26T14:58:07.806880+00:00",
+  "fetchedAt": "2026-12-26T15:25:31.356988+00:00",
   "statuses": [
     {
       "providerId": "pvmbg",
@@ -125,7 +125,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333997?signature=a07b47fc5c44684778d306d669288a21b474c183e6005ecba1fa72d59ebfc7ed",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334077?signature=b61f2cc6774ead0c94b9ef16d66fa04c80f8277e0ecc7f7384a734ddc466fb37",
       "location": "Maluku Utara",
       "volcanoNumber": 268060,
       "matchingMethod": "exact_catalog_name"
@@ -137,7 +137,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334045?signature=ca0378558d357e7457a5a0faaed409ce913741729b069b06eb12c33ee9ba8fb0",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334075?signature=a040bf4cc99e29350027ea313d81bd9d4dfb3a47b534b1470173608758b59e18",
       "location": "Maluku Utara",
       "volcanoNumber": 268040,
       "matchingMethod": "exact_catalog_name"
@@ -149,7 +149,7 @@
       "level": "II",
       "label": "Waspada",
       "nativeStatus": "Level II - Waspada",
-      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/333996?signature=d5330278ad0b65180baad354059dd2c385f1738560a62f63b125d830b43b4bbb",
+      "reportUrl": "https://magma.esdm.go.id/v1/gunung-api/laporan/334076?signature=b39d39b5ec734116f6deabf669c2118bd3efe2316ed74e6127312042fbcd8b93",
       "location": "Maluku Utara",
       "volcanoNumber": 268030,
       "matchingMethod": "exact_catalog_name"
