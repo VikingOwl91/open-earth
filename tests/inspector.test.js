@@ -16,20 +16,29 @@ function setup(t, loadEruptions) {
   globalThis.requestAnimationFrame = () => {};
 
   // Like the browser, replacing the markup drops the focus of the removed elements.
-  const focusable = () => ({ focus() { globalThis.document.activeElement = this; } });
+  const focusable = (attrs = {}) => ({
+    dataset: { tab: attrs['data-tab'] },
+    hasAttribute: name => name in attrs,
+    getAttribute: name => attrs[name] ?? null,
+    focus() { globalThis.document.activeElement = this; }
+  });
   let html = '';
   let retry = null;
   let content = null;
+  let tabs = [];
   const body = {
     get innerHTML() { return html; },
     set innerHTML(value) {
       html = value;
       globalThis.document.activeElement = null;
-      retry = html.includes('eruptions-retry') ? focusable() : null;
+      retry = html.includes('eruptions-retry') ? focusable({ id: 'eruptions-retry' }) : null;
+      tabs = [...html.matchAll(/data-tab="(\w+)"/g)].map(m => focusable({ 'data-tab': m[1] }));
       content = { ...focusable(), contains: el => el !== null && (el === content || el === retry) };
     },
-    querySelector: sel => ({ '#eruptions-retry': retry, '.drawer-content': content })[sel] ?? null,
-    querySelectorAll: () => []
+    contains: el => el !== null && (tabs.includes(el) || content.contains(el)),
+    querySelector: sel => ({ '#eruptions-retry': retry, '[id="eruptions-retry"]': retry, '.drawer-content': content })[sel]
+      ?? tabs.find(tab => sel === `[data-tab="${tab.dataset.tab}"]`) ?? null,
+    querySelectorAll: sel => (sel === '[data-tab]' ? tabs : [])
   };
   const store = new Data.DataStore();
   store.volcanoes = { type: 'FeatureCollection', features: [volcano] };
@@ -40,7 +49,7 @@ function setup(t, loadEruptions) {
     return loadEruptions(store, loads);
   };
   const inspector = new Inspector.InspectorController({ hidden: true }, body, {}, store, null);
-  return { inspector, body, status, retry: () => retry, content: () => content, loads: () => loads };
+  return { inspector, body, status, retry: () => retry, content: () => content, tab: name => tabs.find(el => el.dataset.tab === name), loads: () => loads };
 }
 
 const settle = () => new Promise(resolve => { setTimeout(resolve, 5); });
@@ -100,4 +109,18 @@ test('Inspector: a finished load is not announced after the user left the Histor
   inspector.inspect('volcanoes', volcano, 'overview');
   await settle();
   assert.equal(status.textContent, '');
+});
+
+test('Inspector: switching tabs keeps the focus on the selected tab, also when its data arrives later', async t => {
+  const { inspector, tab } = setup(t, async store => {
+    store.eruptions = { type: 'FeatureCollection', features: [eruption] };
+  });
+  inspector.inspect('volcanoes', volcano);
+  assert.equal(document.activeElement, null, 'opening the inspector must not move the focus');
+
+  tab('history').focus();
+  tab('history').onclick();
+  assert.equal(document.activeElement, tab('history'));
+  await settle();
+  assert.equal(document.activeElement, tab('history'));
 });

@@ -299,6 +299,7 @@
         </nav>
       `;
 
+      const focused = this._focusedControl();
       this.body.innerHTML = `
         <header class="drawer-head">
           <div class="drawer-head-actions">
@@ -319,6 +320,16 @@
       `;
 
       this._wireInspectorEvents();
+      if (focused) this.body.querySelector(focused)?.focus({ preventScroll: true });
+    }
+
+    // render() replaces all controls. This selector finds the new version of the
+    // focused one, so that keyboard users keep their place.
+    _focusedControl() {
+      const el = document.activeElement;
+      if (!el || !this.body.contains(el)) return null;
+      const attr = ['id', 'data-tab', 'data-toggle-report'].find(name => el.hasAttribute(name));
+      return attr ? `[${attr}=${JSON.stringify(el.getAttribute(attr))}]` : null;
     }
 
     // Loads the eruption snapshot once. An empty or failed snapshot settles as
@@ -342,7 +353,8 @@
         : 'Eruption history is currently unavailable.');
     }
 
-    // render() replaces the focused element, so the focus has to be set again.
+    // The retry button only exists after a failure, so render() alone cannot keep
+    // the focus here.
     _focusHistory() {
       const target = this.body.querySelector('#eruptions-retry') || this.body.querySelector('.drawer-content');
       target?.focus({ preventScroll: true });
