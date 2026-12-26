@@ -19,6 +19,7 @@
       this.stateManager = stateManager;
       this.dataStore = dataStore;
       this.mapController = mapController;
+      this.status = document.querySelector('#details-status');
 
       this.currentLayer = null;
       this.currentFeature = null;
@@ -154,6 +155,7 @@
       const feature = this.currentFeature;
       const tab = this.activeTab;
       if (!feature) return;
+      if (tab !== 'history') this._announce('');
 
       const esc = window.OpenEarth?.geo?.esc || (s => s);
       const val = window.OpenEarth?.geo?.value || ((...xs) => xs[0]);
@@ -297,6 +299,7 @@
         </nav>
       `;
 
+      const focused = this._focusedControl();
       this.body.innerHTML = `
         <header class="drawer-head">
           <div class="drawer-head-actions">
@@ -311,25 +314,56 @@
           </h2>
         </header>
         ${tabsHtml}
-        <div class="drawer-content" role="tabpanel">
+        <div class="drawer-content" role="tabpanel" tabindex="-1">
           ${contentHtml}
         </div>
       `;
 
       this._wireInspectorEvents();
+      if (focused) this.body.querySelector(focused)?.focus({ preventScroll: true });
+    }
+
+    // render() replaces all controls. This selector finds the new version of the
+    // focused one, so that keyboard users keep their place.
+    _focusedControl() {
+      const el = document.activeElement;
+      if (!el || !this.body.contains(el)) return null;
+      const attr = ['id', 'data-tab', 'data-toggle-report'].find(name => el.hasAttribute(name));
+      return attr ? `[${attr}=${JSON.stringify(el.getAttribute(attr))}]` : null;
     }
 
     // Loads the eruption snapshot once. An empty or failed snapshot settles as
     // "unavailable" instead of starting another load from the next render().
     async _loadEruptionHistory() {
       this.eruptionLoad = 'loading';
+      this._announce('Loading eruption history…');
       try {
         await this.dataStore.loadEruptions();
       } catch (e) {
         console.warn('[OpenEarth] Eruption history unavailable', e);
       }
       this.eruptionLoad = 'settled';
-      if (this.activeTab === 'history') this.render();
+      if (!this.currentFeature || this.activeTab !== 'history') return;
+
+      const hadFocus = this.body.querySelector('.drawer-content')?.contains(document.activeElement);
+      this.render();
+      if (hadFocus) this._focusHistory();
+      this._announce(this.dataStore.eruptions.features.length
+        ? 'Eruption history loaded.'
+        : 'Eruption history is currently unavailable.');
+    }
+
+    // The retry button only exists after a failure, so render() alone cannot keep
+    // the focus here.
+    _focusHistory() {
+      const target = this.body.querySelector('#eruptions-retry') || this.body.querySelector('.drawer-content');
+      target?.focus({ preventScroll: true });
+    }
+
+    // The status element sits outside the re-rendered body. Screen readers only
+    // announce changes to a live region that is already in the document.
+    _announce(message) {
+      if (this.status) this.status.textContent = message;
     }
 
     _wireInspectorEvents() {
@@ -339,6 +373,7 @@
         retryBtn.onclick = () => {
           this.eruptionLoad = 'idle';
           this.render();
+          this._focusHistory();
         };
       }
 
