@@ -117,6 +117,7 @@ For the internals, start with **[Architecture](docs/ARCHITECTURE.md)**. If you w
 | **[Architecture](docs/ARCHITECTURE.md)** | Application structure, state/data boundaries, and technical architecture |
 | **[Data Sources](docs/DATA-SOURCES.md)** | Scientific providers, datasets, provenance, freshness, licensing, and source semantics |
 | **[Privacy](docs/PRIVACY.md)** | Current privacy behavior and tracking policy |
+| **[Hosting](docs/HOSTING-SEO.md)** | Deploying, HTTP headers, crawling, and performance baseline |
 | **[Contributing](CONTRIBUTING.md)** | How to work on and contribute to Open Earth |
 
 These documents intentionally cross-reference the same project rules from different angles: architecture should respect the scientific semantics documented by the data layer, privacy must stay accurate as telemetry evolves, and roadmap changes should not silently override the project's scope and provenance principles.
@@ -125,7 +126,7 @@ These documents intentionally cross-reference the same project rules from differ
 
 The production site is available at **[open-earth.info](https://open-earth.info)**.
 
-Open Earth is currently designed to remain straightforward to self-host: serve `index.html`, `src/`, `vendor/`, `data/`, `assets/`, `manifest.webmanifest`, `robots.txt`, and `sitemap.xml` from a static HTTP server. The repository has no deploy workflow and the live site at open-earth.info is a hand-built release, so new files such as the og:image, the icons, the manifest, `robots.txt` and `sitemap.xml` return 404 there until the site is redeployed (checked 2026-11-16: the live `index.html` still references `./ui-releases/responsive-20261005T182759Z/src/`, and `/data/manifest.json` has `generatedAt` 2026-09-06). The browser reads the geological snapshots from the `main` branch of the public repository on GitHub (`SNAPSHOT_BASE` in `src/data.js`) and only uses the served `data/` files as a fallback, so a fork that generates its own snapshots has to change that constant. The production infrastructure itself is intentionally not published as a live-machine configuration, but the roadmap includes a future sanitized, reproducible infrastructure reference.
+Open Earth is currently designed to remain straightforward to self-host: serve `index.html`, `src/`, `vendor/`, `data/`, `assets/`, `manifest.webmanifest`, `robots.txt`, and `sitemap.xml` from a static HTTP server. Serve `.mjs` files as `text/javascript`, otherwise the map does not start. The live site is updated by hand with `scripts/deploy.sh`; the steps are in **[Hosting](docs/HOSTING-SEO.md#deploying)**. The browser reads the geological snapshots from the `main` branch of the public repository on GitHub (`SNAPSHOT_BASE` in `src/data.js`) and only uses the served `data/` files as a fallback, so a fork that generates its own snapshots has to change that constant. The production infrastructure itself is intentionally not published as a live-machine configuration, but the roadmap includes a future sanitized, reproducible infrastructure reference.
 
 ## 🔒 Privacy
 

@@ -103,7 +103,7 @@ Request metadata sent with every event (standard for any HTTP request, plus the 
 
 ### Content Security Policy
 
-The project currently sets no Content-Security-Policy. If one is added, the analytics needs `script-src 'self'` (the vendored tracker and `src/analytics.js` are external same-origin files, no inline script and no `unsafe-inline`) and `connect-src https://op.nachtigall.dev`. If the tracker is switched back to `https://openpanel.dev/op1.js`, add `https://openpanel.dev` to `script-src`.
+The live site only sends `Content-Security-Policy: frame-ancestors 'none'`, which does not restrict scripts or requests. If a full policy is added, the analytics needs `script-src 'self'` (the vendored tracker and `src/analytics.js` are external same-origin files, no inline script and no `unsafe-inline`) and `connect-src https://op.nachtigall.dev`. If the tracker is switched back to `https://openpanel.dev/op1.js`, add `https://openpanel.dev` to `script-src`.
 
 ### Not checked
 

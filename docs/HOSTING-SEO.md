@@ -1,8 +1,32 @@
 # Hosting, crawling and performance baseline (SEO)
 
-Observed on 2026-11-16 with plain `curl` requests against `https://open-earth.info` (read-only, a handful of URLs) and a local Lighthouse run of `main` at `b727251`. Everything below is a snapshot: re-run the verify commands before relying on a row.
+The live findings were checked on 2026-12-26 with plain `curl` requests against `https://open-earth.info`. The performance numbers come from a local Lighthouse run of `main` at `b727251` on 2026-11-16. Everything below is a snapshot: re-run the verify commands before relying on a row.
 
-Contents: [Crawl files](#crawl-files) | [Live findings](#live-findings-vs-recommended) | [Caddy snippet](#caddy-snippet) | [CSP proposal](#content-security-policy-proposal) | [Verify](#verify-with-curl) | [Performance baseline](#performance-baseline) | [Not verified](#not-verified)
+Contents: [Deploying](#deploying) | [Crawl files](#crawl-files) | [Live findings](#live-findings-vs-recommended) | [Caddy snippet](#caddy-snippet) | [CSP proposal](#content-security-policy-proposal) | [Verify](#verify-with-curl) | [Performance baseline](#performance-baseline) | [Not verified](#not-verified)
+
+## Deploying
+
+There is no deploy workflow. A release is a copy of one commit of `main` in its own directory on the server, and the web server serves whatever the `current` link points to:
+
+```text
+<root>/releases/<commit>/   # index.html, src/, vendor/, data/, assets/, ...
+<root>/current              # link to the active release
+```
+
+`scripts/deploy.sh` uploads and checks a release. The server name and path are not in this public repository. Set them once per clone:
+
+```sh
+git config deploy.host <ssh host>
+git config deploy.root <directory with releases/ and current>
+```
+
+1. `scripts/deploy.sh upload` copies `origin/main` to the server, compares every file with the commit and prints two commands. The live site does not change yet.
+2. Run the first printed command. It asks for the `sudo` password on the server, copies the upload to `releases/` and switches `current`. The web server needs no reload.
+3. `scripts/deploy.sh verify` compares the live release with its commit, checks that scripts are served as `text/javascript` and removes the upload. Then open the site in a browser: the script does not check whether the map draws.
+
+The second printed command switches back to the previous release. Run it only if something is wrong. Old releases stay on the server until you delete them.
+
+The daily data refresh needs no deploy, because the page reads the snapshots from GitHub first and uses the deployed `data/` only as a fallback.
 
 ## Crawl files
 
@@ -29,47 +53,28 @@ Google documents a 15 MB limit per fetched file; the largest file here (`eruptio
 
 ## Live findings vs recommended
 
-| Item | Live (2026-11-16) | Recommended |
+| Item | Live (2026-12-26) | Recommended |
 | --- | --- | --- |
-| `/` | 200, `text/html; charset=utf-8`, `etag`, `last-modified: Mon, 05 Oct 2026 18:28:19 GMT`, no `cache-control` | add `Cache-Control: no-cache` |
-| `/robots.txt` | 404, empty body | file added in this change, takes effect on deploy |
-| `/sitemap.xml` | 404, empty body | file added in this change, takes effect on deploy |
-| `/data/volcanoes.json` | 200, `application/json`, `last-modified: Sun, 06 Sep 2026 16:51:44 GMT`, 2,271,248 B raw, 524,707 B with gzip | add `Cache-Control: no-cache`, `X-Robots-Tag: noindex` |
-| `/src/app.js` | 200, `text/javascript; charset=utf-8`, `etag`, no `cache-control` | `Cache-Control: no-cache` (unversioned file names) |
-| Unknown path | 404, `content-length: 0`, no body. `/src/`, `/data/`, `/vendor/openpanel/` also 404 | keep: real 404, no SPA fallback, no directory listing |
-| Query string URL (`/?q=1`) | 200, same document and ETag as `/` | fine, canonical tag handles it |
+| `/` | 200, `text/html; charset=utf-8`, `etag`, `Cache-Control: no-cache` | keep |
+| `/robots.txt`, `/sitemap.xml` | 200, no `cache-control` | add `Cache-Control: public, max-age=3600` |
+| `/data/*` | 200, `application/json`, `Cache-Control: no-cache`, no `X-Robots-Tag`. `volcanoes.json`: 2,278,161 B raw, 547,361 B with gzip | add `X-Robots-Tag: noindex` |
+| `/src/*` | 200, `text/javascript; charset=utf-8`, `Cache-Control: no-cache` | keep (unversioned file names) |
+| `/vendor/*` | 200, `.js` and `.mjs` as `text/javascript; charset=utf-8`, no `cache-control` | add `Cache-Control: public, max-age=86400` |
+| Unknown path | 404, empty body. `/src/`, `/data/`, `/vendor/openpanel/` also 404 | keep: real 404, no SPA fallback, no directory listing |
+| Query string URL (`/?q=1`) | 200, same document as `/` | fine, canonical tag handles it |
 | http to https | `308 Permanent Redirect` to `https://open-earth.info/` | keep |
-| `www.open-earth.info` | no DNS answer (curl: could not resolve host), so nothing to redirect | optional: add DNS plus a redirect block (below) |
-| Compression | `zstd` and `gzip` served for html, js, json; `Accept-Encoding: br` alone gets an uncompressed body | keep `encode zstd gzip`; brotli would need a Caddy plugin and is not required |
-| Cache headers | none on any path. Only `etag` and `last-modified`, so browsers apply heuristic freshness. A conditional request with `If-None-Match` returns 304 | explicit `Cache-Control` per path class (below) |
-| Content types | `.json` `application/json`, `.js` `text/javascript; charset=utf-8`, `.html` `text/html; charset=utf-8` | keep |
-| HTTP version | HTTP/2; no `alt-svc` header seen, so HTTP/3 is not advertised | optional |
-| HSTS | absent | add, start with a short `max-age` |
-| Other security headers | none seen (no `X-Content-Type-Options`, `Referrer-Policy`, CSP, `Permissions-Policy`, framing protection) | add (below) |
+| `www.open-earth.info` | no DNS answer, so nothing to redirect | optional: add DNS plus a redirect block (below) |
+| Compression | `zstd` and `gzip`; `Accept-Encoding: br` alone gets an uncompressed body | keep `encode zstd gzip`; brotli would need a Caddy plugin and is not required |
+| Revalidation | `If-None-Match` with the current `etag` returns 304 | keep |
+| HTTP version | HTTP/2; no `alt-svc` header, so HTTP/3 is not advertised | optional |
+| HSTS | `max-age=31536000` | keep |
+| Other security headers | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, and a CSP with only `frame-ancestors 'none'` | add the full CSP, report-only first (below) |
 
-Two quirks worth knowing when you test:
-
-- `curl -I` with `Accept-Encoding: zstd` reports `content-length: 13` for HEAD, which is the size of an empty zstd frame, not of the document. Use a GET with `-D -` (see Verify) to read real sizes.
-- Heuristic freshness matters here: `index.html` has `last-modified` 2026-10-05 and no `cache-control`, so a browser may legally reuse it for roughly a tenth of its age (days) without asking. A release can therefore reach returning visitors late. The data files are not affected inside the app, because `src/data.js` and `src/providers.js` fetch with `cache: 'no-cache'`.
-
-### Deploy gap (observation, no judgment)
-
-The repository has no deploy workflow, and the live site is not the current `main`:
-
-- Live `index.html` is 8,278 bytes; `main` is 7,954. The live page loads `./ui-releases/responsive-20261005T182759Z/src/style.css` and `.../src/app.js`, has a "Refresh data" row, and has no `<script src="./src/analytics.js">`.
-- `https://open-earth.info/src/analytics.js`, `/vendor/openpanel/op1.js` and `/data/imo-volcano-status.json` return 404, but exist in `main`.
-- `https://open-earth.info/data/manifest.json` has `generatedAt: 2026-09-06T16:46:37Z`, while `update-data.yml` in the repository runs daily.
-
-Consequence for SEO work: robots.txt, sitemap.xml, head metadata and headers only exist for crawlers once the site is redeployed and the headers are applied in Caddy. Check the verify commands after every deploy.
-
-### Where this differs from other docs
-
-- `docs/ARCHITECTURE.md` (Static hosting requirements) asks for compression, the right MIME type, long-lived cache headers on snapshots and `no-cache` on `manifest.json`. Compression and MIME type are met. No `Cache-Control` is sent at all. Long-lived caching of `data/*.json` is also not useful in practice: the app requests them with `cache: 'no-cache'`, so they always revalidate. This document recommends `no-cache` (revalidate, 304 when unchanged) for all of `data/`.
-- `docs/PRIVACY.md` says no CSP is set today; that matches the live headers. Its third-party table used to list `basemaps.cartocdn.com`; it now matches the code (`tiles.openfreemap.org`, and `demotiles.maplibre.org` only for the `classic` style).
+When you test: `curl -I` with `Accept-Encoding: zstd` reports `content-length: 13` for HEAD, which is the size of an empty zstd frame, not of the document. Use a GET with `-D -` (see Verify) to read real sizes.
 
 ## Caddy snippet
 
-For the `open-earth.info` site block. The site root path is a placeholder; keep your own. The block passed `caddy validate` and was served in a throwaway Caddy v2.11.9 container (`caddy:2-alpine`, site address swapped to `http://:8792`, repository mounted read-only) where the cache classes, `X-Robots-Tag`, zstd, the security headers and the 404 for `/does-not-exist` and `/data/` behaved as listed in the Verify table. It was not run against your real Caddy or its other site blocks.
+For the `open-earth.info` site block. The site root path is a placeholder; keep your own. The block passed `caddy validate` and was served in a throwaway Caddy v2.11.9 container (`caddy:2-alpine`, site address swapped to `http://:8792`, repository mounted read-only) where the cache classes, `X-Robots-Tag`, zstd, the security headers and the 404 for `/does-not-exist` and `/data/` behaved as listed in the Verify table. The live site uses its own configuration, which does not have every rule from here (see the table above).
 
 ```caddyfile
 open-earth.info {
@@ -77,7 +82,7 @@ open-earth.info {
 	encode zstd gzip
 
 	header {
-		Strict-Transport-Security "max-age=300"        # raise to 31536000 once verified; no includeSubDomains, no preload
+		Strict-Transport-Security "max-age=31536000"   # no includeSubDomains, no preload
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "DENY"
@@ -116,7 +121,7 @@ Notes:
 
 - `http` to `https` is already handled (308); Caddy's automatic HTTPS does this, nothing to add.
 - `X-Frame-Options` and `frame-ancestors` do the same job for old and new browsers; `frame-ancestors` is ignored in a report-only policy, so keep the header until the CSP is enforced.
-- `max-age=300` for HSTS is deliberately timid. Once the verify commands pass over a few days, move to `31536000`.
+- On a new host, start HSTS with `max-age=300` and raise it to `31536000` once the verify commands pass over a few days.
 - If the Wikipedia thumbnails change which origins are used, edit the CSP, not the other way round.
 
 ## Content Security Policy proposal
@@ -157,6 +162,8 @@ Use GET with `-D -` and discard the body (`-sS -o /dev/null -D -`). HEAD output 
 ```sh
 curl -sS -o /dev/null -D - -H 'Accept-Encoding: gzip, zstd' https://open-earth.info/ | grep -iE '^(HTTP|content-type|content-encoding|cache-control|etag|last-modified|strict-transport|x-content-type|referrer-policy|x-frame|permissions-policy|content-security|x-robots)'
 ```
+
+The expected values are those of the snippet. On the live site, the `/vendor/` cache class, `noindex` on data and the report-only CSP are still missing (2026-12-26).
 
 | Check | Command | Expect |
 | --- | --- | --- |
@@ -248,15 +255,14 @@ Not implemented here (app code and the data pipeline are out of scope for this c
 2. **Shrink `plate-steps.json` in the pipeline.** Measured offline on the checked-in file with gzip level 6: 2.54 MB as is; 2.27 MB (minus 11%) after dropping properties the code does not read (it keeps `SEQNUM`, `PLATEBOUND`, `STEPLENGTH`, `VELOCITYLE`, `STEPCLASS`, `Boundary_*`, `Plate_Pair`); 1.41 MB (minus 45%) when coordinates are also rounded to 3 decimals (about 100 m). The inspector's use of each property and the visual result were not checked. This belongs in `scripts/update_data.py`.
 3. **Take the remaining scripts off the critical path.** MapLibre is vendored in `vendor/maplibre/` since 2026-12-26 and loaded as a module, which does not block rendering; its stylesheet still does. Remaining: add `defer` to the local scripts. The numbers in this section were measured before that change, when MapLibre came from `unpkg.com`.
 4. **Reserve space for the attribution control** (or set `attributionControl: { compact: true }` explicitly) to remove the 0.095 mobile shift and leave CLS clearly under 0.1. Expected: below 0.02, unverified.
-5. **Apply the cache classes from the Caddy snippet.** `no-cache` plus ETag turns repeat-visit loads of `src/` and `data/` into 304s and removes heuristic staleness of `index.html`. No effect on first load; repeat-visit gain was not measured.
+5. **Apply the remaining cache classes from the Caddy snippet.** `no-cache` for the page, `src/` and `data/` is live; `/vendor/`, `robots.txt` and `sitemap.xml` still have no `Cache-Control`. No effect on first load; repeat-visit gain was not measured.
 
 TBT (about 4 s on mobile) has no cheap fix: it is mostly MapLibre start-up and parsing multi-MB GeoJSON in the page. Recommendations 1 and 2 reduce the GeoJSON part; they do not touch MapLibre's own cost.
 
 ## Not verified
 
-- Behaviour of the owner's actual Caddyfile and server: the snippet was only tested in a throwaway container, not on the live host.
+- The complete snippet on the live host: it was only tested in a throwaway container.
 - Whether Caddy's `encode` serves `br` (it did not for `Accept-Encoding: br` alone) beyond that one observation, and any `www` handling (no DNS record exists to test).
 - The CSP on the real host and in browsers other than Chromium; the analytics request to `op.nachtigall.dev` under the policy; the `upload.wikimedia.org` entry (not observed).
 - Real-device and field performance (CrUX, GPU rendering, real network), repeat-visit performance, and the effect of any recommendation.
 - Google's actual crawl and render of the live site (no Search Console access used).
-- Deploy process: the cause of the gap between live and `main` is unknown; only the differences were observed.

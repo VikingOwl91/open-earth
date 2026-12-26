@@ -60,9 +60,11 @@ open-earth/
 ├── docs/
 │   ├── ARCHITECTURE.md    # Architecture and modular system design
 │   ├── DATA-SOURCES.md    # Upstream data provider registry & specifications
+│   ├── HOSTING-SEO.md     # Deploying, HTTP headers, crawling and performance
 │   ├── PRIVACY.md         # Network request audit and privacy documentation
 │   └── ROADMAP.md         # Phases, status and long-term direction
-├── scripts/               # Python normalization and update pipelines
+├── scripts/               # Data update pipelines (Python) and the deploy script
+│   ├── deploy.sh          # Uploads a release and checks the live site
 │   ├── update_data.py     # Core data snapshot updater (GVP, plates, faults)
 │   ├── update_trenches.py # GEBCO undersea trenches updater
 │   ├── update_pvmbg.py    # PVMBG / MAGMA Indonesia status updater
