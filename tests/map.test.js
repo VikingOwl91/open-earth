@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import MapModule from '../src/map.js';
 import Data from '../src/data.js';
@@ -45,12 +46,23 @@ test('map module: glyph requests always go to vendor/fonts on the own origin', (
   assert.equal(localGlyphRequest('https://tiles.openfreemap.org/planet/1/2/3.pbf', 'Tile', base), undefined);
 });
 
-test('map module: MapLibre script, stylesheet and preload use the same pinned version', () => {
+test('map module: MapLibre is loaded from one pinned version in vendor/maplibre', () => {
+  const read = path => readFileSync(new URL(`../${path}`, import.meta.url));
+  const html = read('index.html').toString();
+  const loader = read('src/maplibre.js').toString();
+  const readme = read('vendor/maplibre/README.md').toString();
+  const refs = [...(html + loader).matchAll(/vendor\/maplibre\/(\d+\.\d+\.\d+)\/([\w.-]+)/g)];
+  assert.deepEqual(refs.map(m => m[2]).sort(), ['maplibre-gl.css', 'maplibre-gl.mjs', 'maplibre-gl.mjs']);
+  assert.equal(new Set(refs.map(m => m[1])).size, 1);
+  for (const name of ['maplibre-gl.mjs', 'maplibre-gl-worker.mjs', 'maplibre-gl.css']) {
+    const hash = createHash('sha256').update(read(`vendor/maplibre/${refs[0][1]}/${name}`)).digest('hex');
+    assert.ok(readme.includes(hash), `${name} does not match the hash in vendor/maplibre/README.md`);
+  }
+});
+
+test('page: scripts and styles only come from the own origin', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-  const loader = readFileSync(new URL('../src/maplibre.js', import.meta.url), 'utf8');
-  const urls = [...(html + loader).matchAll(/https:\/\/unpkg\.com\/maplibre-gl@([^/]+)\/dist\/([\w.-]+)/g)];
-  assert.deepEqual(urls.map(m => m[2]).sort(), ['maplibre-gl.css', 'maplibre-gl.mjs', 'maplibre-gl.mjs']);
-  assert.equal(new Set(urls.map(m => m[1])).size, 1);
-  assert.match(urls[0][1], /^\d+\.\d+\.\d+$/);
-  assert.match(html, /<script type="module" src="\.\/src\/maplibre\.js"><\/script>/);
+  const urls = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"|<link[^>]*rel="(?:stylesheet|modulepreload|preconnect)"[^>]*href="([^"]+)"/g)].map(m => m[1] || m[2]);
+  assert.ok(urls.length > 0);
+  for (const url of urls) assert.match(url, /^\.\//);
 });
