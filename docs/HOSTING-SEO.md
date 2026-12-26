@@ -118,7 +118,7 @@ Notes:
 - `X-Frame-Options` and `frame-ancestors` do the same job for old and new browsers; `frame-ancestors` is ignored in a report-only policy, so keep the header until the CSP is enforced.
 - `max-age=300` for HSTS is deliberately timid. Once the verify commands pass over a few days, move to `31536000`.
 - If the Wikipedia thumbnails or the Subresource Integrity attributes (below) change which origins are used, edit the CSP, not the other way round.
-- Subresource Integrity for the two `unpkg.com` tags (`maplibre-gl.js` and `.css`, pinned to 5.7.1) is a worthwhile `index.html` change: add `integrity` and `crossorigin="anonymous"`. The hashes were not computed here.
+- Subresource Integrity for the two `unpkg.com` tags (`maplibre-gl.js` and `.css`, pinned to 5.24.2) is a worthwhile `index.html` change: add `integrity` and `crossorigin="anonymous"`. The hashes were not computed here.
 
 ## Content Security Policy proposal
 
@@ -128,7 +128,7 @@ Origins, derived from the code:
 
 | Directive | Origin | Source in code |
 | --- | --- | --- |
-| `script-src`, `style-src` | `https://unpkg.com` | `index.html`: `maplibre-gl@5.7.1` `.js` and `.css` |
+| `script-src`, `style-src` | `https://unpkg.com` | `index.html`: `maplibre-gl@5.24.2` `.js` and `.css` |
 | `script-src` | `'self'` | `src/*.js`, `src/analytics.js` (loads `./vendor/openpanel/op1.js`); no inline scripts in `index.html` |
 | `connect-src`, `img-src` | `https://tiles.openfreemap.org` | `src/map.js` basemap styles (dark, positron, liberty, fiord); style JSON, tiles, glyphs, sprites |
 | `connect-src` | `https://demotiles.maplibre.org` | `src/map.js` `classic` style |
@@ -247,7 +247,7 @@ Not implemented here (app code and the data pipeline are out of scope for this c
 
 1. **Do not let `plate-steps.json` gate the other layers.** Render earthquakes, volcanoes and plates as soon as their own files arrive, and add the tectonic step layer when it loads. It is 77% of first-party transfer and the largest single item. Expected effect: time to first visible data on slow links drops by most of the tectonics download (about 13 s on the simulated mobile profile by the arithmetic above); no effect on LCP/FCP.
 2. **Shrink `plate-steps.json` in the pipeline.** Measured offline on the checked-in file with gzip level 6: 2.54 MB as is; 2.27 MB (minus 11%) after dropping properties the code does not read (it keeps `SEQNUM`, `PLATEBOUND`, `STEPLENGTH`, `VELOCITYLE`, `STEPCLASS`, `Boundary_*`, `Plate_Pair`); 1.41 MB (minus 45%) when coordinates are also rounded to 3 decimals (about 100 m). The inspector's use of each property and the visual result were not checked. This belongs in `scripts/update_data.py`.
-3. **Take the render-blocking third-party assets off the critical path.** Vendor MapLibre next to the OpenPanel copy (`vendor/`, same pinned 5.7.1) so it is same-origin, cacheable by this host's rules, covered by `script-src 'self'`, and gone from `docs/PRIVACY.md`'s third-party list; add `defer` to the local scripts. Lighthouse estimates up to about 2 s of savings on the mobile profile, which would bring FCP/LCP from 3.0 s toward the 2.5 s "good" line; unverified.
+3. **Take the render-blocking third-party assets off the critical path.** Vendor MapLibre next to the OpenPanel copy (`vendor/`, same pinned 5.24.2) so it is same-origin, cacheable by this host's rules, covered by `script-src 'self'`, and gone from `docs/PRIVACY.md`'s third-party list; add `defer` to the local scripts. Lighthouse estimates up to about 2 s of savings on the mobile profile, which would bring FCP/LCP from 3.0 s toward the 2.5 s "good" line; unverified.
 4. **Reserve space for the attribution control** (or set `attributionControl: { compact: true }` explicitly) to remove the 0.095 mobile shift and leave CLS clearly under 0.1. Expected: below 0.02, unverified.
 5. **Apply the cache classes from the Caddy snippet.** `no-cache` plus ETag turns repeat-visit loads of `src/` and `data/` into 304s and removes heuristic staleness of `index.html`. No effect on first load; repeat-visit gain was not measured.
 
