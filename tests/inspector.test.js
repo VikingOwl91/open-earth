@@ -11,13 +11,24 @@ function setup(t, loadEruptions) {
   const saved = ['window', 'document', 'requestAnimationFrame'].map(k => [k, globalThis[k]]);
   t.after(() => saved.forEach(([k, v]) => { globalThis[k] = v; }));
   globalThis.window = { OpenEarth: { geo: Geo }, SOURCES: Data.SOURCES, matchMedia: () => ({ matches: false }) };
-  globalThis.document = { querySelector: () => null };
+  const status = { textContent: '' };
+  globalThis.document = { activeElement: null, querySelector: sel => (sel === '#details-status' ? status : null) };
   globalThis.requestAnimationFrame = () => {};
 
-  const retry = {};
+  // Like the browser, replacing the markup drops the focus of the removed elements.
+  const focusable = () => ({ focus() { globalThis.document.activeElement = this; } });
+  let html = '';
+  let retry = null;
+  let content = null;
   const body = {
-    innerHTML: '',
-    querySelector: sel => (sel === '#eruptions-retry' && body.innerHTML.includes('eruptions-retry') ? retry : null),
+    get innerHTML() { return html; },
+    set innerHTML(value) {
+      html = value;
+      globalThis.document.activeElement = null;
+      retry = html.includes('eruptions-retry') ? focusable() : null;
+      content = { ...focusable(), contains: el => el !== null && (el === content || el === retry) };
+    },
+    querySelector: sel => ({ '#eruptions-retry': retry, '.drawer-content': content })[sel] ?? null,
     querySelectorAll: () => []
   };
   const store = new Data.DataStore();
@@ -29,7 +40,7 @@ function setup(t, loadEruptions) {
     return loadEruptions(store, loads);
   };
   const inspector = new Inspector.InspectorController({ hidden: true }, body, {}, store, null);
-  return { inspector, body, retry, loads: () => loads };
+  return { inspector, body, status, retry: () => retry, content: () => content, loads: () => loads };
 }
 
 const settle = () => new Promise(resolve => { setTimeout(resolve, 5); });
@@ -52,8 +63,41 @@ test('Inspector: retrying eruption history loads again and renders the result', 
   inspector.inspect('volcanoes', volcano, 'history');
   await settle();
   assert.match(body.innerHTML, /currently unavailable/);
-  retry.onclick();
+  retry().onclick();
   await settle();
   assert.equal(loads(), 2);
   assert.match(body.innerHTML, /2024/);
+});
+
+test('Inspector: retrying keeps the focus in the tab panel and announces each state', async t => {
+  const { inspector, status, retry, content } = setup(t, async (store, n) => {
+    if (n < 3) return;
+    store.eruptions = { type: 'FeatureCollection', features: [eruption] };
+  });
+  inspector.inspect('volcanoes', volcano, 'history');
+  assert.match(status.textContent, /Loading/);
+  await settle();
+  assert.match(status.textContent, /currently unavailable/);
+  assert.equal(document.activeElement, null, 'a load the user did not retry must not move the focus');
+
+  retry().focus();
+  retry().onclick();
+  assert.equal(document.activeElement, content());
+  assert.match(status.textContent, /Loading/);
+  await settle();
+  assert.equal(document.activeElement, retry(), 'after another failure the button is focused again');
+  assert.match(status.textContent, /currently unavailable/);
+
+  retry().onclick();
+  await settle();
+  assert.equal(document.activeElement, content());
+  assert.match(status.textContent, /loaded/);
+});
+
+test('Inspector: a finished load is not announced after the user left the History tab', async t => {
+  const { inspector, status } = setup(t, async () => {});
+  inspector.inspect('volcanoes', volcano, 'history');
+  inspector.inspect('volcanoes', volcano, 'overview');
+  await settle();
+  assert.equal(status.textContent, '');
 });
