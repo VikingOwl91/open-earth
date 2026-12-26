@@ -29,9 +29,14 @@ def pick(p,*keys):
     for k in keys:
         if p.get(k) not in (None,''):return p[k]
     return ''
+def year_label(year):
+    """Format a signed GVP year like the GVP CSV export does: -8300 -> '8300 BCE', 1944 -> '1944 CE'."""
+    if isinstance(year,bool) or not isinstance(year,(int,float)):return year
+    y=int(year)
+    return f'{-y} BCE' if y<0 else f'{y} CE' if y>0 else ''
 def normalize_feature(f):
     p=dict(f.get('properties') or {});g=f.get('geometry') or {}
-    p.update({'Volcano_Number':pick(p,'Volcano_Number','VolcanoNumber','volcano_number','VNum','NUMBER'),'Volcano_Name':pick(p,'Volcano_Name','VolcanoName','volcano_name','V_Name','NAME','Name'),'Country':pick(p,'Country','COUNTRY','country'),'Primary_Volcano_Type':pick(p,'Primary_Volcano_Type','PrimaryVolcanoType','primary_volcano_type','Volcano_Type','TYPE'),'Elevation_m':pick(p,'Elevation_m','Elevation','elevation','ELEVATION'),'Last_Known_Eruption':pick(p,'Last_Known_Eruption','Last_Eruption_Year','LastEruptionYear','Last_Eruption','LAST_ERUPTION'),'Tectonic_Setting':pick(p,'Tectonic_Setting','TectonicSetting','tectonic_setting','TECTONIC_SETTING')})
+    p.update({'Volcano_Number':pick(p,'Volcano_Number','VolcanoNumber','volcano_number','VNum','NUMBER'),'Volcano_Name':pick(p,'Volcano_Name','VolcanoName','volcano_name','V_Name','NAME','Name'),'Country':pick(p,'Country','COUNTRY','country'),'Primary_Volcano_Type':pick(p,'Primary_Volcano_Type','PrimaryVolcanoType','primary_volcano_type','Volcano_Type','VolcanoType','TYPE'),'Elevation_m':pick(p,'Elevation_m','Elevation','elevation','ELEVATION'),'Last_Known_Eruption':year_label(pick(p,'Last_Known_Eruption','Last_Eruption_Year','LastEruptionYear','Last_Eruption','LastEruption','LAST_ERUPTION')),'Tectonic_Setting':pick(p,'Tectonic_Setting','TectonicSetting','tectonic_setting','TECTONIC_SETTING')})
     return {'type':'Feature','properties':p,'geometry':g}
 def volcanoes_from_csv(raw):
     rows=list(csv.reader(io.StringIO(raw.decode('utf-8-sig'))));hi=next(i for i,r in enumerate(rows) if 'Volcano Number' in r and 'Volcano Name' in r);h=rows[hi];ix={v:i for i,v in enumerate(h)};fs=[]

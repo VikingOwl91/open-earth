@@ -70,3 +70,9 @@ test('State: serializeUrlState and parseUrlState roundtrip', () => {
   assert.ok(Math.abs(parsed.camera.center[1] - 19.421) < 0.001);
   assert.ok(Math.abs(parsed.camera.zoom - 8.5) < 0.001);
 });
+
+test('Geo: formatYear labels BCE years and rejects values that are not a calendar year', () => {
+  assert.equal(Geo.formatYear(-6190), '6190 BCE');
+  assert.equal(Geo.formatYear('2024'), '2024');
+  for (const missing of [0, '', null, undefined, 'Unknown']) assert.equal(Geo.formatYear(missing), null);
+});

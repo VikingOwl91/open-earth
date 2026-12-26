@@ -515,7 +515,7 @@
 
       const rows = eruptions.slice(0, 15).map(e => {
         const ep = e.properties || {};
-        const year = val(ep.Start_Year, ep.StartYear, ep.start_year);
+        const year = window.OpenEarth?.geo?.formatYear(val(ep.Start_Year, ep.StartYear, ep.start_year));
         const category = val(ep.Eruption_Category, ep.Activity_Type, 'Confirmed Eruption');
         const vei = val(ep.VEI, ep.ExplosivityIndexMax, ep.vei);
         const eNum = val(ep.Eruption_Number, ep.EruptionNumber);

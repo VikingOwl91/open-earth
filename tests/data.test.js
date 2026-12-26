@@ -73,6 +73,21 @@ test('DataStore: lookup functions find features by id and normalized name', () =
   assert.equal(store.findEarthquake('us7000abcd')?.properties.mag, 5.5);
 });
 
+test('DataStore: findEruptionsForVolcano returns the newest eruption first', () => {
+  const store = new Data.DataStore();
+  const eruption = (Start_Year, Start_Month = 0, Start_Day = 0) => ({
+    properties: { Volcano_Number: 211060, Volcano_Name: 'Etna', Start_Year, Start_Month, Start_Day }
+  });
+  // GVP does not deliver the eruptions of a volcano in chronological order.
+  store.eruptions = {
+    type: 'FeatureCollection',
+    features: [eruption(-6190), eruption(''), eruption(2010, 4, 7), eruption(2026, 1), eruption(2010, 8, 25), eruption(2010), eruption(-50)]
+  };
+  const order = store.findEruptionsForVolcano({ Volcano_Number: 211060 })
+    .map(f => [f.properties.Start_Year, f.properties.Start_Month]);
+  assert.deepEqual(order, [[2026, 1], [2010, 8], [2010, 4], [2010, 0], [-50, 0], [-6190, 0], ['', 0]]);
+});
+
 function stubFetch(handler) {
   const originalFetch = globalThis.fetch;
   const originalWarn = console.warn;
