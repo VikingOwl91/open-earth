@@ -28,6 +28,15 @@
 
   const EMPTY = Object.freeze({ type: 'FeatureCollection', features: [] });
 
+  // The basemap styles point to the glyph server of their provider. Serve all map
+  // fonts from this origin instead. MapLibre draws ranges that are not shipped with
+  // a system font, so no font request leaves the site (see vendor/fonts/README.md).
+  function localGlyphRequest(url, resourceType, base = document.baseURI) {
+    if (resourceType !== 'Glyphs') return undefined;
+    const [fontstack, range] = new URL(url).pathname.split('/').slice(-2);
+    return { url: new URL(`./vendor/fonts/${fontstack}/${range}`, base).href };
+  }
+
   class MapController {
     constructor(containerId, stateManager, dataStore) {
       this.containerId = containerId;
@@ -42,7 +51,8 @@
         zoom: state.camera.zoom,
         bearing: state.camera.bearing,
         pitch: state.camera.pitch,
-        attributionControl: true
+        attributionControl: true,
+        transformRequest: (url, resourceType) => localGlyphRequest(url, resourceType)
       });
 
       this.map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
@@ -798,6 +808,7 @@
     TECTONIC_LAYERS,
     POINT_HOVER_LAYERS,
     EMPTY,
+    localGlyphRequest,
     MapController
   };
 

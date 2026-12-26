@@ -130,7 +130,7 @@ Origins, derived from the code:
 | --- | --- | --- |
 | `script-src`, `style-src` | `https://unpkg.com` | `index.html`: `maplibre-gl@5.24.2` `.js` and `.css` |
 | `script-src` | `'self'` | `src/*.js`, `src/analytics.js` (loads `./vendor/openpanel/op1.js`); no inline scripts in `index.html` |
-| `connect-src`, `img-src` | `https://tiles.openfreemap.org` | `src/map.js` basemap styles (dark, positron, liberty, fiord); style JSON, tiles, glyphs, sprites |
+| `connect-src`, `img-src` | `https://tiles.openfreemap.org` | `src/map.js` basemap styles (dark, positron, liberty, fiord); style JSON, tiles, sprites (glyphs come from `vendor/fonts/` on the origin) |
 | `connect-src` | `https://demotiles.maplibre.org` | `src/map.js` `classic` style |
 | `connect-src`, `img-src` | `https://wms.gebco.net` | `src/map.js` GEBCO WMS bathymetry |
 | `connect-src` | `https://earthquake.usgs.gov` | `src/data.js` live feeds and FDSNWS historical search |

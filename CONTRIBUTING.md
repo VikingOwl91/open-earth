@@ -85,6 +85,7 @@ open-earth/
 │   ├── state.js           # URL-first state management and history navigation
 │   └── style.css          # Core design tokens, layout, and control styling
 ├── tests/                 # Unit test suites (JavaScript and Python) and fixtures
+├── vendor/fonts/          # Vendored glyph files for the text on the map
 ├── vendor/openpanel/      # Vendored, pinned OpenPanel tracker script
 ├── eslint.config.mjs      # ESLint flat config
 └── index.html             # Main entry point with semantic markup

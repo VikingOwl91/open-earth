@@ -121,7 +121,7 @@
           <h3>3. Direct browser connections</h3>
           <p>To render maps and retrieve live or requested information, your browser may connect directly to third-party infrastructure. Those providers receive the technical information normally required for an HTTP request, such as your IP address.</p>
           <ul class="privacy-endpoint-list">
-            <li><strong>OpenFreeMap:</strong> base map styles, vector tiles, glyphs and sprites (<code>tiles.openfreemap.org</code>).</li>
+            <li><strong>OpenFreeMap:</strong> base map styles, vector tiles and sprites (<code>tiles.openfreemap.org</code>).</li>
             <li><strong>MapLibre demo tiles:</strong> only for the Classic base map (<code>demotiles.maplibre.org</code>).</li>
             <li><strong>USGS Earthquake Hazards Program:</strong> live and historical earthquake data (<code>earthquake.usgs.gov</code>).</li>
             <li><strong>GEBCO Bathymetry:</strong> seafloor relief when the optional relief layer is enabled (<code>wms.gebco.net</code>).</li>
@@ -130,6 +130,7 @@
             <li><strong>GitHub (raw.githubusercontent.com):</strong> the latest geological snapshots (volcanoes, plate boundaries, trenches, faults, regional volcano alert levels) committed to the public Open Earth repository. Requests carry no search terms or map position.</li>
             <li><strong>unpkg:</strong> MapLibre GL library assets loaded by the application (<code>unpkg.com</code>).</li>
           </ul>
+          <p class="semantic-note">All fonts are served by this site or come from your device.</p>
           <p class="semantic-note">Reference geology datasets such as volcanoes, plate boundaries, trenches and faults are loaded from the public Open Earth repository on GitHub. If GitHub cannot be reached, the copies served by this site are used instead. Detailed source provenance is documented in the project repository.</p>
         </section>
         <section class="modal-section">
