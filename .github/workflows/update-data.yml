@@ -27,14 +27,14 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Start from the current branch tip. A queued run would otherwise check out
           # the commit that triggered it, and its data commit would conflict with the
           # one pushed by the run before it.
           ref: ${{ github.ref_name }}
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
       - name: Refresh core snapshots (GVP)

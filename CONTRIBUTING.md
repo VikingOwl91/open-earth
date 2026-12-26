@@ -18,7 +18,7 @@ Open Earth uses vanilla JavaScript loaded as classic `<script>` tags and standar
 ### Prerequisites
 
 - Python 3.10+ (for background data normalization scripts and local testing)
-- Node.js 18+ (for the JavaScript unit tests and ESLint)
+- Node.js 20.19+, 22.13+ or 24+ (for the JavaScript unit tests and ESLint)
 
 ### Running the Web Application
 
@@ -85,6 +85,7 @@ open-earth/
 │   ├── state.js           # URL-first state management and history navigation
 │   └── style.css          # Core design tokens, layout, and control styling
 ├── tests/                 # Unit test suites (JavaScript and Python) and fixtures
+├── vendor/fonts/          # Vendored glyph files for the text on the map
 ├── vendor/openpanel/      # Vendored, pinned OpenPanel tracker script
 ├── eslint.config.mjs      # ESLint flat config
 └── index.html             # Main entry point with semantic markup

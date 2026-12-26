@@ -12,9 +12,10 @@
     "lint:fix": "eslint --fix src/ tests/"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "devDependencies": {
-    "eslint": "^9.39.5"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0"
   }
 }
