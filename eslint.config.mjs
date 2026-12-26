@@ -34,7 +34,7 @@ export default [
     }
   },
   {
-    files: ['tests/**/*.test.js'],
+    files: ['src/maplibre.js', 'tests/**/*.test.js'],
     languageOptions: {
       sourceType: 'module'
     }
