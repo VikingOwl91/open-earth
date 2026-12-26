@@ -313,3 +313,35 @@ test('DataStore: a live USGS request that never answers times out and reports a 
     mock.timers.reset();
   }
 });
+
+test('DataStore: a failed snapshot load is not cached, a successful one is', async () => {
+  let online = false;
+  const collection = { type: 'FeatureCollection', features: [{ properties: { catalog_id: 'UCF_2' } }] };
+  const stub = stubFetch(() => (online ? jsonResponse(collection) : failedResponse(503)));
+  try {
+    const store = new Data.DataStore();
+    assert.equal((await store.loadFaults()).features.length, 0);
+
+    online = true;
+    assert.equal((await store.loadFaults()).features.length, 1);
+    const calls = stub.calls.length;
+    await store.loadFaults();
+    assert.equal(stub.calls.length, calls);
+  } finally {
+    stub.restore();
+  }
+});
+
+test('DataStore: tectonics are retried when only one of the two snapshots loaded', async () => {
+  let online = false;
+  const collection = { type: 'FeatureCollection', features: [{ properties: {} }] };
+  const stub = stubFetch(url => (online || url.includes('plate-steps') ? jsonResponse(collection) : failedResponse(503)));
+  try {
+    const store = new Data.DataStore();
+    assert.equal((await store.loadTectonics()).polygons.features.length, 0);
+    online = true;
+    assert.equal((await store.loadTectonics()).polygons.features.length, 1);
+  } finally {
+    stub.restore();
+  }
+});

@@ -106,9 +106,15 @@
       return local;
     }
 
-    fetchCached(key, fetcher) {
+    // Loaders resolve with null or EMPTY when a fetch fails, so a rejected promise
+    // is not the only failure signal. Only results that pass `isLoaded` stay
+    // cached; anything else is dropped so that a later call can try again.
+    fetchCached(key, fetcher, isLoaded = result => Boolean(result) && result !== EMPTY) {
       if (!this.promises.has(key)) {
-        this.promises.set(key, fetcher().catch(e => {
+        this.promises.set(key, fetcher().then(result => {
+          if (!isLoaded(result)) this.promises.delete(key);
+          return result;
+        }, e => {
           this.promises.delete(key);
           throw e;
         }));
@@ -199,7 +205,7 @@
         this.platePolygons = poly?.features ? poly : EMPTY;
         this.notify('tectonics', { steps: this.plateSteps, polygons: this.platePolygons });
         return { steps: this.plateSteps, polygons: this.platePolygons };
-      });
+      }, ({ steps, polygons }) => steps !== EMPTY && polygons !== EMPTY);
     }
 
     async loadTrenches() {
@@ -226,7 +232,7 @@
         this.eruptions = d?.features ? d : EMPTY;
         this.notify('eruptions', this.eruptions);
         return this.eruptions;
-      });
+      }, d => d.features.length > 0);
     }
 
     async runHistoricalSearch(params) {

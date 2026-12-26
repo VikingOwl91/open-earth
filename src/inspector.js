@@ -25,6 +25,7 @@
       this.activeTab = 'overview';
       this.navStack = [];
       this.expandedReports = new Set(); // Track expanded report keys
+      this.eruptionLoad = 'idle'; // 'idle' | 'loading' | 'settled'
 
       this._bindEvents();
     }
@@ -190,11 +191,13 @@
 
         if (tab === 'history') {
           if (!this.dataStore.eruptions.features.length) {
-            contentHtml = '<p class="note">Loading eruption history…</p>';
-            this.dataStore.loadEruptions().then(() => this.render()).catch(() => {
-              contentHtml = '<p class="note">Eruption history is currently unavailable.</p>';
-              this.render();
-            });
+            if (this.eruptionLoad === 'idle') this._loadEruptionHistory();
+            contentHtml = this.eruptionLoad === 'loading'
+              ? '<p class="note">Loading eruption history…</p>'
+              : `
+                <p class="note">Eruption history is currently unavailable.</p>
+                <button class="report-toggle-btn" id="eruptions-retry" type="button">Try again</button>
+              `;
           } else {
             contentHtml = this._renderVolcanoHistory(props, vnum);
           }
@@ -316,7 +319,29 @@
       this._wireInspectorEvents();
     }
 
+    // Loads the eruption snapshot once. An empty or failed snapshot settles as
+    // "unavailable" instead of starting another load from the next render().
+    async _loadEruptionHistory() {
+      this.eruptionLoad = 'loading';
+      try {
+        await this.dataStore.loadEruptions();
+      } catch (e) {
+        console.warn('[OpenEarth] Eruption history unavailable', e);
+      }
+      this.eruptionLoad = 'settled';
+      if (this.activeTab === 'history') this.render();
+    }
+
     _wireInspectorEvents() {
+      // Eruption history retry
+      const retryBtn = this.body.querySelector('#eruptions-retry');
+      if (retryBtn) {
+        retryBtn.onclick = () => {
+          this.eruptionLoad = 'idle';
+          this.render();
+        };
+      }
+
       // Back button
       const backBtn = this.body.querySelector('#inspector-back');
       if (backBtn) {
