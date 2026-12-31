@@ -8,7 +8,7 @@
     "name": "Japan Meteorological Agency",
     "url": "https://www.jma.go.jp/bosai/map.html#contents=volcano"
   },
-  "fetchedAt": "2026-12-30T07:52:48.587838+00:00",
+  "fetchedAt": "2026-12-31T07:56:21.396578+00:00",
   "statuses": [
     {
       "providerId": "jma",
@@ -195,6 +195,23 @@
       "provenance": "Official volcanic warning level published by the Japan Meteorological Agency (JMA).",
       "note": "Near-crater Warning (Restriction on proximity to crater)",
       "volcanoNumber": 285070,
+      "matchingMethod": "curated_jma_code"
+    },
+    {
+      "providerId": "jma",
+      "providerName": "Japan Meteorological Agency",
+      "name": "Kusatsu-Shiranesan (Motoshirane)",
+      "nameJp": "草津白根山（本白根山）",
+      "volcanoCode": "351",
+      "level": "Level 2",
+      "nativeStatus": "レベル２（火口周辺規制）",
+      "label": "Level 2 · レベル２（火口周辺規制）",
+      "severity": "advisory",
+      "observedAt": "2026-12-31T05:40:00+09:00",
+      "reportUrl": "https://www.data.jma.go.jp/multi/volcano/volcano_detail.html?code=351&lang=en",
+      "provenance": "Official volcanic warning level published by the Japan Meteorological Agency (JMA).",
+      "note": "Near-crater Warning (Restriction on proximity to crater)",
+      "volcanoNumber": 283120,
       "matchingMethod": "curated_jma_code"
     }
   ]
