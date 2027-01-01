@@ -8,7 +8,7 @@
     "name": "USGS Volcano Hazards Program",
     "url": "https://volcanoes.usgs.gov/hans-public/"
   },
-  "fetchedAt": "2026-12-31T07:56:21.106412+00:00",
+  "fetchedAt": "2027-01-01T08:11:32.928830+00:00",
   "statuses": [
     {
       "providerId": "usgs",
@@ -1023,8 +1023,8 @@
       "label": "ADVISORY / YELLOW",
       "severity": "advisory",
       "observatory": "Hawaiian Volcano Observatory",
-      "observedAt": "2026-12-30 18:25:05",
-      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-12-30T17:09:30+00:00",
+      "observedAt": "2026-12-31 17:57:44",
+      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-12-31T17:16:35+00:00",
       "provenance": "Official alert level and aviation color code published by USGS Volcano Hazards Program.",
       "volcanoNumber": 332010,
       "matchingMethod": "official_vnum",
@@ -1125,8 +1125,8 @@
       "label": "ADVISORY / YELLOW",
       "severity": "advisory",
       "observatory": "Northern Mariana Islands",
-      "observedAt": "2026-12-24 20:55:58",
-      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-NMI-2026-12-24T20:51:02+00:00",
+      "observedAt": "2026-12-31 19:38:34",
+      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-NMI-2026-12-31T19:37:14+00:00",
       "provenance": "Official alert level and aviation color code published by USGS Volcano Hazards Program.",
       "volcanoNumber": 284141,
       "matchingMethod": "official_vnum",
