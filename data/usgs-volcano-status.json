@@ -8,7 +8,7 @@
     "name": "USGS Volcano Hazards Program",
     "url": "https://volcanoes.usgs.gov/hans-public/"
   },
-  "fetchedAt": "2027-01-01T08:11:32.928830+00:00",
+  "fetchedAt": "2027-01-02T07:42:22.619917+00:00",
   "statuses": [
     {
       "providerId": "usgs",
@@ -173,8 +173,8 @@
       "label": "WATCH / ORANGE",
       "severity": "watch",
       "observatory": "Alaska Volcano Observatory",
-      "observedAt": "2026-12-25 19:49:56",
-      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-AVO-2026-12-25T19:35:46+00:00",
+      "observedAt": "2027-01-01 19:21:45",
+      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-AVO-2027-01-01T18:28:57+00:00",
       "provenance": "Official alert level and aviation color code published by USGS Volcano Hazards Program.",
       "volcanoNumber": 311120,
       "matchingMethod": "official_vnum",
@@ -1023,8 +1023,8 @@
       "label": "ADVISORY / YELLOW",
       "severity": "advisory",
       "observatory": "Hawaiian Volcano Observatory",
-      "observedAt": "2026-12-31 17:57:44",
-      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2026-12-31T17:16:35+00:00",
+      "observedAt": "2027-01-01 19:11:16",
+      "reportUrl": "https://volcanoes.usgs.gov/hans-public/notice/DOI-USGS-HVO-2027-01-01T18:04:33+00:00",
       "provenance": "Official alert level and aviation color code published by USGS Volcano Hazards Program.",
       "volcanoNumber": 332010,
       "matchingMethod": "official_vnum",
